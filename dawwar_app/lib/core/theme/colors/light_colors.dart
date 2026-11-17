@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-abstract class DarkColors {
-  const DarkColors._();
+abstract class LightColors {
+  const LightColors._();
 
   static const Color appBackground = Color(0xffF4F4F7);
   static const Color cardBackground = Color(0xffFFFFFF);
