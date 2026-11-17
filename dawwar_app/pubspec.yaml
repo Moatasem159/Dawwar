@@ -5,8 +5,12 @@ version: 1.0.0+1
 environment:
   sdk: ^3.14.0
 dependencies:
+  flutter_localizations:
+    sdk: flutter
   flutter:
     sdk: flutter
+  # Javascript Object Signing and Encryption
+  intl: ^0.20.3
   # The official Flutter Material UI Library.
   material_ui: ^1.11.1
   # The official Flutter Cupertino Design Library.
