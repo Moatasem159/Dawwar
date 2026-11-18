@@ -11,4 +11,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dawwar => 'دوّر';
+
+  @override
+  String get easySearch => 'دوّر بسهولة';
+
+  @override
+  String get easySearchDescription =>
+      'اكتشف أفضل السيارات الجديدة والمستعملة من معارض وتجار موثوقين، واختار اللي يناسب ميزانيتك في دقايق.';
+
+  @override
+  String get compareAndDecide => 'قارن وقرر بثقة';
+
+  @override
+  String get compareAndDecideDescription =>
+      'حط عربيتين جنب بعض وقارن السعر والقوة والتجهيزات، وشوف رأي الخبراء قبل ما تاخد قرارك.';
+
+  @override
+  String get maintainAndChecks => 'صيانة وفحص ومكافآت';
+
+  @override
+  String get maintainAndChecksDescription =>
+      'احجز صيانة أو فحص شامل بضغطة، واجمع نقاط مع كل خدمة تستخدمها وبدّلها بخصومات.';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get fullCheckUp => 'فحص شامل بـ 150 نقطة';
+
+  @override
+  String get pointsWithBooking => '+200 نقطة مع كل حجز';
+
+  @override
+  String get startNow => 'ابدأ الآن';
+
+  @override
+  String get skip => 'تخطي';
 }

@@ -11,4 +11,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dawwar => 'Dawwar';
+
+  @override
+  String get easySearch => 'Search with ease';
+
+  @override
+  String get easySearchDescription =>
+      'Discover the best new and used cars from trusted sellers and dealers, and choose the one that fits your budget—all in a matter of minutes.';
+
+  @override
+  String get compareAndDecide => 'Compare and decide with confidence';
+
+  @override
+  String get compareAndDecideDescription =>
+      'Place two cars side by side, compare their price, power, and features, and check expert opinions before making your decision.';
+
+  @override
+  String get maintainAndChecks => 'Maintenance, inspection, and rewards';
+
+  @override
+  String get maintainAndChecksDescription =>
+      'Book maintenance or a comprehensive inspection with a single tap, earn points with every service you use, and redeem them for discounts.';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get fullCheckUp => 'Comprehensive check-up for 150 points';
+
+  @override
+  String get pointsWithBooking => '+200 points with every booking';
+
+  @override
+  String get startNow => 'Start now';
+
+  @override
+  String get skip => 'Skip';
 }

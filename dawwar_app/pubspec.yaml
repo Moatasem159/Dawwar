@@ -19,6 +19,8 @@ dependencies:
   material_ui: ^1.11.1
   # The official Flutter Cupertino Design Library.
   cupertino_ui: ^1.1.7
+  # Dots indicator to show progression of a PageView.
+  dots_indicator: ^5.0.0
   # Add beautiful animated effects & builders in Flutter.
   flutter_animate: ^4.5.2
 dev_dependencies:
@@ -37,7 +39,11 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/splash/
+    - assets/images/on_boarding/
   fonts:
+    - family: AppIcons
+      fonts:
+          - asset: assets/icons/AppIcons.ttf
     - family: IBM_Sans_Arabic
       fonts:
         - asset: assets/fonts/ibm/IBMPlexSansArabic-Thin.ttf

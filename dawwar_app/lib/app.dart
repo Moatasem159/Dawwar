@@ -21,6 +21,7 @@ class Dawwar extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       locale: const Locale("ar"),
       themeMode: .dark,
+      theme: theme.lightTheme,
       darkTheme: theme.darkTheme,
       routerConfig: router.router,
       scrollBehavior: const ScrollBehavior().copyWith(overscroll: false),

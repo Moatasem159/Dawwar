@@ -103,6 +103,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'دوّر'**
   String get dawwar;
+
+  /// No description provided for @easySearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'دوّر بسهولة'**
+  String get easySearch;
+
+  /// No description provided for @easySearchDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتشف أفضل السيارات الجديدة والمستعملة من معارض وتجار موثوقين، واختار اللي يناسب ميزانيتك في دقايق.'**
+  String get easySearchDescription;
+
+  /// No description provided for @compareAndDecide.
+  ///
+  /// In ar, this message translates to:
+  /// **'قارن وقرر بثقة'**
+  String get compareAndDecide;
+
+  /// No description provided for @compareAndDecideDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'حط عربيتين جنب بعض وقارن السعر والقوة والتجهيزات، وشوف رأي الخبراء قبل ما تاخد قرارك.'**
+  String get compareAndDecideDescription;
+
+  /// No description provided for @maintainAndChecks.
+  ///
+  /// In ar, this message translates to:
+  /// **'صيانة وفحص ومكافآت'**
+  String get maintainAndChecks;
+
+  /// No description provided for @maintainAndChecksDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'احجز صيانة أو فحص شامل بضغطة، واجمع نقاط مع كل خدمة تستخدمها وبدّلها بخصومات.'**
+  String get maintainAndChecksDescription;
+
+  /// No description provided for @next.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get next;
+
+  /// No description provided for @fullCheckUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'فحص شامل بـ 150 نقطة'**
+  String get fullCheckUp;
+
+  /// No description provided for @pointsWithBooking.
+  ///
+  /// In ar, this message translates to:
+  /// **'+200 نقطة مع كل حجز'**
+  String get pointsWithBooking;
+
+  /// No description provided for @startNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ الآن'**
+  String get startNow;
+
+  /// No description provided for @skip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطي'**
+  String get skip;
 }
 
 class _AppLocalizationsDelegate

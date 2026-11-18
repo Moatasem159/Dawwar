@@ -1,10 +1,11 @@
 abstract class AppRadius {
   const AppRadius._();
 
-  static const int r5 = 5;
-  static const int r8 = 8;
-  static const int r12 = 12;
-  static const int r16 = 16;
-  static const int r20 = 20;
-  static const int r24 = 24;
+  static const double r3 = 3;
+  static const double r5 = 5;
+  static const double r8 = 8;
+  static const double r12 = 12;
+  static const double r16 = 16;
+  static const double r20 = 20;
+  static const double r24 = 24;
 }

@@ -1,9 +1,10 @@
 abstract class AppSpacing {
   const AppSpacing._();
 
-  static const int s4 = 4;
-  static const int s8 = 8;
-  static const int s12 = 12;
-  static const int s16 = 16;
-  static const int s22 = 22;
+  static const double s4 = 4;
+  static const double s8 = 8;
+  static const double s12 = 12;
+  static const double s16 = 16;
+  static const double s22 = 22;
+  static const double s46 = 46;
 }

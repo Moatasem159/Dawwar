@@ -14,8 +14,31 @@ import 'package:flutter/widgets.dart';
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// Directory path: assets/images/on_boarding
+  $AssetsImagesOnBoardingGen get onBoarding =>
+      const $AssetsImagesOnBoardingGen();
+
   /// Directory path: assets/images/splash
   $AssetsImagesSplashGen get splash => const $AssetsImagesSplashGen();
+}
+
+class $AssetsImagesOnBoardingGen {
+  const $AssetsImagesOnBoardingGen();
+
+  /// File path: assets/images/on_boarding/Rectangle1.png
+  AssetGenImage get rectangle1 =>
+      const AssetGenImage('assets/images/on_boarding/Rectangle1.png');
+
+  /// File path: assets/images/on_boarding/Rectangle2.png
+  AssetGenImage get rectangle2 =>
+      const AssetGenImage('assets/images/on_boarding/Rectangle2.png');
+
+  /// File path: assets/images/on_boarding/Rectangle3.png
+  AssetGenImage get rectangle3 =>
+      const AssetGenImage('assets/images/on_boarding/Rectangle3.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [rectangle1, rectangle2, rectangle3];
 }
 
 class $AssetsImagesSplashGen {

@@ -1,6 +1,6 @@
 import 'package:dawwar_app/core/gen/assets.gen.dart';
 import 'package:dawwar_app/core/route/app_router.dart';
-import 'package:dawwar_app/core/theme/theme_extension.dart';
+import 'package:dawwar_app/core/theme/themes_extension.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 

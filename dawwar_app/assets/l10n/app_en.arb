@@ -1,4 +1,15 @@
 {
   "@@locale": "en",
-  "dawwar": "Dawwar"
+  "dawwar": "Dawwar",
+  "easySearch": "Search with ease",
+  "easySearchDescription": "Discover the best new and used cars from trusted sellers and dealers, and choose the one that fits your budget—all in a matter of minutes.",
+  "compareAndDecide": "Compare and decide with confidence",
+  "compareAndDecideDescription": "Place two cars side by side, compare their price, power, and features, and check expert opinions before making your decision.",
+  "maintainAndChecks": "Maintenance, inspection, and rewards",
+  "maintainAndChecksDescription": "Book maintenance or a comprehensive inspection with a single tap, earn points with every service you use, and redeem them for discounts.",
+  "next": "Next",
+  "fullCheckUp": "Comprehensive check-up for 150 points",
+  "pointsWithBooking": "+200 points with every booking",
+  "startNow": "Start now",
+  "skip": "Skip"
 }
