@@ -1,0 +1,38 @@
+import 'package:dawwar_app/features/settings/presentations/screens/on_boarding_screen.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:dawwar_app/features/splash/presentation/screens/splash_screen.dart';
+
+part 'app_router.g.dart';
+
+part 'routes/settings_routes.dart';
+
+part 'route_animations/horizontal_slide.dart';
+
+part 'route_animations/scale_from_center.dart';
+
+part 'route_animations/slide_from_down_to_up.dart';
+
+part 'route_animations/slide_from_up_to_down.dart';
+
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>(
+  debugLabel: "appRouter",
+);
+
+class AppRouter {
+  late final GoRouter router = GoRouter(
+    initialLocation: "/",
+    debugLogDiagnostics: true,
+    routes: $appRoutes,
+    navigatorKey: navigatorKey,
+  );
+}
+
+@TypedGoRoute<InitialRoute>(path: '/')
+class InitialRoute extends GoRouteData with $InitialRoute {
+  const InitialRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const SplashScreen();
+}

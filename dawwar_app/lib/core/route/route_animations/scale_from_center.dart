@@ -1,0 +1,26 @@
+part of '../app_router.dart';
+
+class ScaleFromCenter extends CustomTransitionPage {
+  ScaleFromCenter({
+    required super.child,
+    required super.key,
+    required super.name,
+    super.restorationId,
+  }) : super(
+         transitionDuration: const Duration(milliseconds: 500),
+         reverseTransitionDuration: const Duration(milliseconds: 500),
+         transitionsBuilder: (context, animation, secondaryAnimation, child) {
+           var begin = 0.0;
+           var end = 1.0;
+           var tween = Tween<double>(begin: begin, end: end);
+           var curveAnimations = CurvedAnimation(
+             parent: animation,
+             curve: Curves.fastEaseInToSlowEaseOut,
+           );
+           return ScaleTransition(
+             scale: tween.animate(curveAnimations),
+             child: child,
+           );
+         },
+       );
+}
