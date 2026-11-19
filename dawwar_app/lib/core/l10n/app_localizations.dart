@@ -169,6 +169,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تخطي'**
   String get skip;
+
+  /// No description provided for @welcomeText.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتشف أفضل السيارات الجديدة والمستعملة'**
+  String get welcomeText;
+
+  /// No description provided for @joinAsGuest.
+  ///
+  /// In ar, this message translates to:
+  /// **'ادخل كضيف'**
+  String get joinAsGuest;
+
+  /// No description provided for @login.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get login;
+
+  /// No description provided for @joinUs.
+  ///
+  /// In ar, this message translates to:
+  /// **'انضم الينا'**
+  String get joinUs;
 }
 
 class _AppLocalizationsDelegate

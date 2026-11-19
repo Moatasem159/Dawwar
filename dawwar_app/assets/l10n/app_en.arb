@@ -11,5 +11,9 @@
   "fullCheckUp": "Comprehensive check-up for 150 points",
   "pointsWithBooking": "+200 points with every booking",
   "startNow": "Start now",
-  "skip": "Skip"
+  "skip": "Skip",
+  "welcomeText": "Discover the best new and used cars",
+  "joinAsGuest": "Enter as a guest",
+  "login": "Login",
+  "joinUs": "Join us"
 }

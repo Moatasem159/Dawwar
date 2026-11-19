@@ -1,5 +1,6 @@
 import 'package:dawwar_app/core/gen/assets.gen.dart';
 import 'package:dawwar_app/core/route/app_router.dart';
+import 'package:dawwar_app/core/theme/sizes/spacing.dart';
 import 'package:dawwar_app/core/theme/themes_extension.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -20,10 +21,13 @@ class SplashScreenBody extends StatelessWidget {
           curve: Curves.fastEaseInToSlowEaseOut,
         ),
       ],
-      child: Center(
-        child: context.isDark
-            ? Assets.images.logo.darkLogo.image()
-            : Assets.images.logo.lightLogo.image(),
+      child: Padding(
+        padding: const .symmetric(horizontal: AppSpacing.s46),
+        child: Center(
+          child: context.isDark
+              ? Assets.images.logo.darkLogo.image()
+              : Assets.images.logo.lightLogo.image(),
+        ),
       ),
     );
   }

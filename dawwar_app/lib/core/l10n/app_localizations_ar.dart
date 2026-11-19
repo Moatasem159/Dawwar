@@ -47,4 +47,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get skip => 'تخطي';
+
+  @override
+  String get welcomeText => 'اكتشف أفضل السيارات الجديدة والمستعملة';
+
+  @override
+  String get joinAsGuest => 'ادخل كضيف';
+
+  @override
+  String get login => 'تسجيل الدخول';
+
+  @override
+  String get joinUs => 'انضم الينا';
 }

@@ -12,6 +12,7 @@ part 'themes/color_scheme.dart';
 part 'themes/button_theme.dart';
 
 part 'themes/icon_theme.dart';
+part 'themes/card_theme.dart';
 
 final class AppTheme {
   const AppTheme();
@@ -23,6 +24,7 @@ final class AppTheme {
     iconTheme: _IconTheme.light,
     textTheme: AppTextTheme.textTheme,
     elevatedButtonTheme: _ButtonTheme.light,
+    cardTheme: _CardTheme.light,
     extensions: [
       BorderColors(
         normal: LightColors.defaultBorder,
@@ -42,6 +44,7 @@ final class AppTheme {
     iconTheme: _IconTheme.dark,
     textTheme: AppTextTheme.textTheme,
     elevatedButtonTheme: _ButtonTheme.dark,
+    cardTheme: _CardTheme.dark,
     extensions: [
       BorderColors(
         normal: DarkColors.defaultBorder,
