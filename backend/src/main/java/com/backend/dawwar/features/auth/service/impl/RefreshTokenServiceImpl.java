@@ -4,7 +4,7 @@ import com.backend.dawwar.core.security.jwt.JwtService;
 import com.backend.dawwar.features.auth.dto.response.AuthResponse;
 import com.backend.dawwar.features.auth.entity.RefreshToken;
 import com.backend.dawwar.features.auth.repository.RefreshTokenRepository;
-import com.backend.dawwar.features.auth.service.RefreshTokenService;
+import com.backend.dawwar.features.auth.service.IRefreshTokenService;
 import com.backend.dawwar.features.user.entity.DawwarUser;
 import com.backend.dawwar.features.user.repository.DawwarUserRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -28,7 +28,7 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class RefreshTokenServiceImpl implements RefreshTokenService {
+public class RefreshTokenServiceImpl implements IRefreshTokenService {
 
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     private static final int REFRESH_TOKEN_BYTES = 32;

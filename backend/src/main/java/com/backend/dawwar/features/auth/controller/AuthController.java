@@ -2,22 +2,47 @@ package com.backend.dawwar.features.auth.controller;
 
 
 import com.backend.dawwar.features.auth.dto.request.RefreshTokenRequestDto;
+import com.backend.dawwar.features.auth.dto.request.RequestOtpRequestDto;
+import com.backend.dawwar.features.auth.dto.request.VerifyOtpRequestDto;
 import com.backend.dawwar.features.auth.dto.response.AuthResponse;
-import com.backend.dawwar.features.auth.service.RefreshTokenService;
+import com.backend.dawwar.features.auth.dto.response.OtpResponse;
+import com.backend.dawwar.features.auth.service.IAuthService;
+import com.backend.dawwar.features.auth.service.IRefreshTokenService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/auth")
+@RequiredArgsConstructor
 public class AuthController {
 
-    private final RefreshTokenService refreshTokenService;
+    private final IRefreshTokenService refreshTokenService;
 
-    public AuthController(
-            RefreshTokenService refreshTokenService
+    private final IAuthService authService;
+
+
+    @PostMapping(value = "/otp/request", version = "1")
+    public ResponseEntity<OtpResponse> requestOtp(
+            @Valid @RequestBody RequestOtpRequestDto request
     ) {
-        this.refreshTokenService = refreshTokenService;
+        OtpResponse response = authService.requestOtp(request.phoneNumber());
+        return ResponseEntity.ok(response);
+    }
+
+    // Verify OTP and issue tokens
+    @PostMapping(value = "/otp/verify", version = "1")
+    public ResponseEntity<AuthResponse> verifyOtp(
+            @Valid @RequestBody VerifyOtpRequestDto request
+    ) {
+
+        AuthResponse response = authService.verifyOtp(
+                request.phoneNumber(),
+                request.otp()
+        );
+
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping(value = "/token/refresh", version = "1")
