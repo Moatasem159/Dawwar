@@ -1,0 +1,13 @@
+
+services:
+  postgres_database:
+    image: postgres:16
+    container_name: dawwardb
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: Dawwar
+    volumes:
+      - ./database:/var/lib/postgresql/data
