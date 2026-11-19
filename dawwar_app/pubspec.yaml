@@ -38,7 +38,7 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
-    - assets/images/splash/
+    - assets/images/logo/
     - assets/images/on_boarding/
   fonts:
     - family: AppIcons

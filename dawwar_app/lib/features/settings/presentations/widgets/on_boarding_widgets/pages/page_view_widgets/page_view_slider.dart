@@ -18,18 +18,22 @@ class PageViewSlider extends StatelessWidget {
         valueListenable: currentPage,
         builder: (context, value, child) {
           final dotSize = const Size(20.0, 6);
-          return  DotsIndicator(
+          return DotsIndicator(
             position: value,
             dotsCount: totalPages,
             animate: true,
             decorator: DotsDecorator(
-              spacing: const .symmetric(horizontal: 4),
+              spacing: const .symmetric(horizontal: AppSpacing.s4),
               size: const Size(6, 6),
               color: context.borderColors.normal,
               activeColor: context.primary,
               activeSize: dotSize,
-              shape: RoundedRectangleBorder(borderRadius: .circular(8)),
-              activeShape: RoundedRectangleBorder(borderRadius: .circular(8)),
+              shape: RoundedRectangleBorder(
+                borderRadius: .circular(AppRadius.r8),
+              ),
+              activeShape: RoundedRectangleBorder(
+                borderRadius: .circular(AppRadius.r8),
+              ),
             ),
           );
         },

@@ -14,12 +14,27 @@ import 'package:flutter/widgets.dart';
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// Directory path: assets/images/logo
+  $AssetsImagesLogoGen get logo => const $AssetsImagesLogoGen();
+
   /// Directory path: assets/images/on_boarding
   $AssetsImagesOnBoardingGen get onBoarding =>
       const $AssetsImagesOnBoardingGen();
+}
 
-  /// Directory path: assets/images/splash
-  $AssetsImagesSplashGen get splash => const $AssetsImagesSplashGen();
+class $AssetsImagesLogoGen {
+  const $AssetsImagesLogoGen();
+
+  /// File path: assets/images/logo/dark_logo.png
+  AssetGenImage get darkLogo =>
+      const AssetGenImage('assets/images/logo/dark_logo.png');
+
+  /// File path: assets/images/logo/light_logo.png
+  AssetGenImage get lightLogo =>
+      const AssetGenImage('assets/images/logo/light_logo.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [darkLogo, lightLogo];
 }
 
 class $AssetsImagesOnBoardingGen {
@@ -39,21 +54,6 @@ class $AssetsImagesOnBoardingGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [rectangle1, rectangle2, rectangle3];
-}
-
-class $AssetsImagesSplashGen {
-  const $AssetsImagesSplashGen();
-
-  /// File path: assets/images/splash/dark_splash.png
-  AssetGenImage get darkSplash =>
-      const AssetGenImage('assets/images/splash/dark_splash.png');
-
-  /// File path: assets/images/splash/light_splash.png
-  AssetGenImage get lightSplash =>
-      const AssetGenImage('assets/images/splash/light_splash.png');
-
-  /// List of all assets
-  List<AssetGenImage> get values => [darkSplash, lightSplash];
 }
 
 abstract final class Assets {

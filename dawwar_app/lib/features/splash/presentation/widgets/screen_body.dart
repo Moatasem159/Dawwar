@@ -22,8 +22,8 @@ class SplashScreenBody extends StatelessWidget {
       ],
       child: Center(
         child: context.isDark
-            ? Assets.images.splash.lightSplash.image()
-            : Assets.images.splash.darkSplash.image(),
+            ? Assets.images.logo.darkLogo.image()
+            : Assets.images.logo.lightLogo.image(),
       ),
     );
   }

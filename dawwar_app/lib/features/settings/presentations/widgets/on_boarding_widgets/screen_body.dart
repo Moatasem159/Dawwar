@@ -1,3 +1,4 @@
+import 'package:dawwar_app/core/theme/sizes/spacing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:dawwar_app/features/settings/presentations/widgets/on_boarding_widgets/pages/next_button.dart';
 import 'package:dawwar_app/features/settings/presentations/widgets/on_boarding_widgets/pages/skip_button.dart';
@@ -37,7 +38,7 @@ class _OnBoardingScreenBodyState extends State<OnBoardingScreenBody> {
         children: [
           Expanded(
             child: Column(
-              spacing: 4,
+              spacing: AppSpacing.s4,
               crossAxisAlignment: .end,
               children: [
                 const SkipButton(),
