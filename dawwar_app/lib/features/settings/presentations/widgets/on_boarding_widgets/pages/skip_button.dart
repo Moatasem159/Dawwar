@@ -1,4 +1,5 @@
 import 'package:dawwar_app/core/l10n/localizations_extension.dart';
+import 'package:dawwar_app/core/route/app_router.dart';
 import 'package:dawwar_app/core/theme/sizes/spacing.dart';
 import 'package:dawwar_app/core/theme/themes_extension.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,9 +10,7 @@ class SkipButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        //TODO:skip onboarding
-      },
+      onTap: () => WelcomeRoute().go(context),
       child: Padding(
         padding: const .symmetric(
           horizontal: AppSpacing.s22,

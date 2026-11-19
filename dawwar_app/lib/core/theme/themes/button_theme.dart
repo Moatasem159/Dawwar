@@ -24,7 +24,7 @@ class _ButtonTheme {
       fixedSize: WidgetStatePropertyAll(Size.fromHeight(48)),
       shape: WidgetStatePropertyAll(_shape),
       foregroundColor: WidgetStatePropertyAll(_foreground),
-      overlayColor: WidgetStatePropertyAll(LightColors.light),
+      overlayColor: WidgetStatePropertyAll(DarkColors.light),
     ),
   );
 

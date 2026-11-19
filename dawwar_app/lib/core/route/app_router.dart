@@ -1,4 +1,5 @@
 import 'package:dawwar_app/features/settings/presentations/screens/on_boarding_screen.dart';
+import 'package:dawwar_app/features/settings/presentations/screens/welcome_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:dawwar_app/features/splash/presentation/screens/splash_screen.dart';

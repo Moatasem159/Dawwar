@@ -13,3 +13,17 @@ class OnboardingRoute extends GoRouteData with $OnboardingRoute {
     );
   }
 }
+
+@TypedGoRoute<WelcomeRoute>(path: '/welcome')
+class WelcomeRoute extends GoRouteData with $WelcomeRoute {
+  @override
+  Page<void> buildPage(BuildContext context, GoRouterState state) {
+    return HorizontalSlide(
+      key: state.pageKey,
+      direction: .rightToLeft,
+      name: state.name,
+      restorationId: state.uri.path,
+      child: const WelcomeScreen(),
+    );
+  }
+}
