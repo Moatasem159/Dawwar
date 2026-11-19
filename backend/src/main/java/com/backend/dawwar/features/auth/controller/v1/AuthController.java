@@ -1,4 +1,4 @@
-package com.backend.dawwar.features.auth.controller;
+package com.backend.dawwar.features.auth.controller.v1;
 
 
 import com.backend.dawwar.features.auth.dto.request.RefreshTokenRequestDto;
@@ -8,11 +8,13 @@ import com.backend.dawwar.features.auth.dto.response.AuthResponse;
 import com.backend.dawwar.features.auth.dto.response.OtpResponse;
 import com.backend.dawwar.features.auth.service.IAuthService;
 import com.backend.dawwar.features.auth.service.IRefreshTokenService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+@Tag(name = "Auth", description = "Authentication end points")
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor
@@ -23,7 +25,7 @@ public class AuthController {
     private final IAuthService authService;
 
 
-    @PostMapping(value = "/otp/request", version = "1")
+    @PostMapping(value = "/otp/request", version = "1.0")
     public ResponseEntity<OtpResponse> requestOtp(
             @Valid @RequestBody RequestOtpRequestDto request
     ) {
