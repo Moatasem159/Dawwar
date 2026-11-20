@@ -3,7 +3,6 @@ package com.backend.dawwar.features.auth.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.Instant;
@@ -21,7 +20,7 @@ import java.util.UUID;
 )
 @Getter
 @Setter
-public class OtpChallenge {
+public class OtpVerification {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -29,6 +28,8 @@ public class OtpChallenge {
 
     @Column(name = "phone_number", nullable = false, length = 16)
     private String phoneNumber;
+    @Column(name = "country_code", nullable = false, length = 5)
+    private String countryCode;
 
     @Column(name = "otp_hash", nullable = false, length = 64)
     private String otpHash;

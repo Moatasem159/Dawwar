@@ -1,8 +1,11 @@
 package com.backend.dawwar.features.auth.service.impl;
-import com.backend.dawwar.features.auth.entity.OtpChallenge;
+
+import com.backend.dawwar.features.auth.entity.OtpProperties;
+import com.backend.dawwar.features.auth.entity.OtpVerification;
 import com.backend.dawwar.features.auth.repository.OtpChallengeRepository;
 import com.backend.dawwar.features.auth.service.IOtpService;
 import com.backend.dawwar.features.auth.service.SmsService;
+import io.jsonwebtoken.io.Decoders;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -22,7 +25,7 @@ import java.util.HexFormat;
 
 @Service
 @RequiredArgsConstructor
-public class OtpServiceImpl  implements IOtpService {
+public class OtpServiceImpl implements IOtpService {
 
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
@@ -30,20 +33,12 @@ public class OtpServiceImpl  implements IOtpService {
 
     private final OtpChallengeRepository otpRepository;
     private final SmsService smsService;
-
-    @Value("${security.otp.expiration-seconds}")
-    private  int expirationSeconds;
-    @Value("${security.otp.resend-cooldown-seconds}")
-    private  int resendCooldownSeconds;
-    @Value("${security.otp.max-attempts}")
-    private  int maxAttempts;
-    @Value("${OTP_PEPPER}")
-    private  byte[] pepper;
+    private final OtpProperties otpProperties;
 
 
     @Override
     @Transactional
-    public void  requestOtp(String phoneNumber) {
+    public void requestOtp(String phoneNumber) {
 
         Instant now = Instant.now();
 
@@ -52,7 +47,7 @@ public class OtpServiceImpl  implements IOtpService {
                 .ifPresent(lastChallenge -> {
 
                     Instant nextAllowedTime = lastChallenge.getCreatedAt()
-                            .plus(resendCooldownSeconds, ChronoUnit.SECONDS);
+                            .plus(otpProperties.generation().cooldown());
 
                     if (now.isBefore(nextAllowedTime)) {
                         throw new ResponseStatusException(
@@ -63,15 +58,9 @@ public class OtpServiceImpl  implements IOtpService {
                 });
 
         String otp = generateOtp();
-
         String otpHash = hashOtp(phoneNumber, otp);
-
-        Instant expiresAt = now.plus(
-                expirationSeconds,
-                ChronoUnit.SECONDS
-        );
-
-        OtpChallenge challenge = new OtpChallenge();
+        Instant expiresAt = now.plus(otpProperties.expiry());
+        OtpVerification challenge = new OtpVerification();
         challenge.setPhoneNumber(phoneNumber);
         challenge.setOtpHash(otpHash);
         challenge.setExpiresAt(expiresAt);
@@ -84,14 +73,14 @@ public class OtpServiceImpl  implements IOtpService {
     @Transactional
     public boolean verifyOtp(String phoneNumber, String otp) {
 
-        OtpChallenge challenge = otpRepository
+        OtpVerification challenge = otpRepository
                 .findTopByPhoneNumberOrderByCreatedAtDesc(phoneNumber)
                 .orElse(null);
 
         if (challenge == null
                 || challenge.isVerified()
                 || challenge.isExpired()
-                || challenge.getAttempts() >= maxAttempts) {
+                || challenge.getAttempts() >= otpProperties.maxAttempts()) {
             return false;
         }
 
@@ -127,7 +116,7 @@ public class OtpServiceImpl  implements IOtpService {
             Mac mac = Mac.getInstance(HMAC_ALGORITHM);
 
             SecretKeySpec key = new SecretKeySpec(
-                    pepper,
+                    Decoders.BASE64.decode(otpProperties.pepper()),
                     HMAC_ALGORITHM
             );
 

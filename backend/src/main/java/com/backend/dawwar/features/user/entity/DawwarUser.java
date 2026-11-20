@@ -26,6 +26,8 @@ public class DawwarUser extends BaseEntity {
             length = 20
     )
     private String phoneNumber;
+    @Column(name = "country_code", nullable = false, length = 5)
+    private String countryCode;
 
     @Column(name = "display_name", length = 100)
     private String displayName;
