@@ -7,5 +7,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface DawwarUserRepository extends JpaRepository<DawwarUser, UUID> {
-    Optional<DawwarUser> findByPhoneNumber(String phoneNumber);
+    Optional<DawwarUser> findByCountryCodeAndPhoneNumber(String countryCode, String phoneNumber);
+    boolean existsByCountryCodeAndPhoneNumber(String countryCode, String phoneNumber);
 }

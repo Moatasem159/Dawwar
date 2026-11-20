@@ -1,29 +1,30 @@
 package com.backend.dawwar.core.exception;
 
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.MessageSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.time.Instant;
-import java.time.LocalDateTime;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
 @RestControllerAdvice
+@RequiredArgsConstructor
 public class GlobalExceptionHandler {
+    private final MessageSource messageSource;
 
-    // Handle request validation errors (@Valid).
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorResponse> handleValidationException(
+    public ResponseEntity<ApiError> handleValidationException(
             MethodArgumentNotValidException exception,
-            HttpServletRequest request
+            HttpServletRequest request,
+            Locale locale
     ) {
 
         Map<String, String> validationErrors = exception
@@ -32,77 +33,67 @@ public class GlobalExceptionHandler {
                 .stream()
                 .collect(Collectors.toMap(
                         FieldError::getField,
-                        error -> error.getDefaultMessage() != null
-                                ? error.getDefaultMessage()
-                                : "Invalid value",
+                        error -> messageSource.getMessage(error, locale),
                         (first, second) -> first
                 ));
 
         return buildErrorResponse(
                 HttpStatus.BAD_REQUEST,
-                "Validation failed",
+                messageSource.getMessage("error.validation", null, locale),
                 validationErrors
         );
     }
 
-    // Handle ResponseStatusException.
     @ExceptionHandler(ResponseStatusException.class)
-    public ResponseEntity<ErrorResponse> handleResponseStatusException(
+    public ResponseEntity<ApiError> handleResponseStatusException(
             ResponseStatusException exception,
-            HttpServletRequest request
+            HttpServletRequest request,
+            Locale locale
     ) {
 
         HttpStatus status = HttpStatus.valueOf(
                 exception.getStatusCode().value()
         );
 
-        return buildErrorResponse(
-                status,
+        String message = messageSource.getMessage(
                 exception.getReason() != null
                         ? exception.getReason()
-                        : status.getReasonPhrase(),
-                null
+                        : "error.unexpected",
+                null,
+                exception.getReason() != null
+                        ? exception.getReason()
+                        : "error.unexpected",
+                locale
         );
-    }
-
-    // Handle missing database entities.
-    @ExceptionHandler(EntityNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleEntityNotFound(
-            EntityNotFoundException exception,
-            HttpServletRequest request
-    ) {
 
         return buildErrorResponse(
-                HttpStatus.NOT_FOUND,
-                exception.getMessage(),
+                status,
+                message,
                 null
         );
     }
 
-    // Handle unexpected exceptions.
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleGeneralException(
+    public ResponseEntity<ApiError> handleGeneralException(
             Exception exception,
-            HttpServletRequest request
+            HttpServletRequest request,
+            Locale locale
     ) {
-
-        // Log the exception internally.
-        // Never expose exception details to the client.
 
         return buildErrorResponse(
                 HttpStatus.INTERNAL_SERVER_ERROR,
-                "An unexpected error occurred",
+                messageSource.getMessage("error.unexpected", null, locale),
                 null
         );
     }
 
-    private ResponseEntity<ErrorResponse> buildErrorResponse(
+    private ResponseEntity<ApiError> buildErrorResponse(
             HttpStatus status,
             String message,
             Map<String, String> validationErrors
     ) {
 
-        ErrorResponse response = new ErrorResponse(
+        ApiError response = new ApiError(
                 status.value(),
                 message,
                 validationErrors

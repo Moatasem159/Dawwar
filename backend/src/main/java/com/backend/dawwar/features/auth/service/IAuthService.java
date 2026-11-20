@@ -1,12 +1,14 @@
 package com.backend.dawwar.features.auth.service;
 
 
-import com.backend.dawwar.features.auth.dto.response.AuthResponse;
-import com.backend.dawwar.features.auth.dto.response.OtpResponse;
+import com.backend.dawwar.features.auth.dto.request.SendOtpRequestDto;
+import com.backend.dawwar.features.auth.dto.request.VerifyOtpRequestDto;
+import com.backend.dawwar.features.auth.dto.response.TokenResponseDto;
+import com.backend.dawwar.features.auth.dto.response.SendOtpResponseDto;
 
 public interface IAuthService {
 
-    OtpResponse requestOtp(String phoneNumber);
+    SendOtpResponseDto requestOtp(SendOtpRequestDto request);
 
-    AuthResponse verifyOtp(String phoneNumber, String otp);
+    TokenResponseDto verifyOtp(VerifyOtpRequestDto request);
 }

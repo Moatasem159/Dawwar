@@ -1,4 +1,5 @@
 package com.backend.dawwar.features.auth.service.phone;
+import com.backend.dawwar.features.auth.exception.InvalidPhoneNumberException;
 import com.google.i18n.phonenumbers.NumberParseException;
 import com.google.i18n.phonenumbers.PhoneNumberUtil;
 import com.google.i18n.phonenumbers.Phonenumber.PhoneNumber;
@@ -14,7 +15,7 @@ public class PhoneNumberService {
     public ParsedPhoneNumber parse(String regionCode, String rawNumber) {
         String region = regionCode == null ? "" : regionCode.toUpperCase(Locale.ROOT);
         if (!phoneNumberUtil.getSupportedRegions().contains(region)) {
-            throw new InvalidPhoneNumberException("unknown region code: " + regionCode);
+            throw new InvalidPhoneNumberException("validation.region.invalid");
         }
 
         PhoneNumber parsed;

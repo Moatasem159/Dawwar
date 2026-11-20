@@ -1,26 +1,27 @@
 package com.backend.dawwar.core.security;
-import com.backend.dawwar.core.exception.ErrorResponse;
+
+import com.backend.dawwar.core.exception.ApiError;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.springframework.context.MessageSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
-
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 
 @Component
+@RequiredArgsConstructor
 public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
     private final ObjectMapper objectMapper;
+    private final MessageSource messageSource;
 
-    public RestAuthenticationEntryPoint(ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
-    }
 
     @Override
     public void commence(
@@ -29,14 +30,19 @@ public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
             @NonNull AuthenticationException exception
     ) throws IOException, ServletException {
 
-        ErrorResponse errorResponse = new ErrorResponse(
+        String message = messageSource.getMessage(
+                "auth.authentication.required",
+                null,
+                request.getLocale()
+        );
+        ApiError apiError = new ApiError(
                 HttpStatus.UNAUTHORIZED.value(),
-                "Authentication is required to access this resource",
+                message,
                 null
         );
         objectMapper.writeValue(
                 response.getOutputStream(),
-                errorResponse
+                apiError
         );
     }
 }

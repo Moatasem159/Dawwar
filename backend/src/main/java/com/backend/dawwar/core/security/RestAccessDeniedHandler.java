@@ -1,24 +1,26 @@
 package com.backend.dawwar.core.security;
-import com.backend.dawwar.core.exception.ErrorResponse;
+
+import com.backend.dawwar.core.exception.ApiError;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.springframework.context.MessageSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import tools.jackson.databind.ObjectMapper;
+
 import java.io.IOException;
 
 @Component
+@RequiredArgsConstructor
 public class RestAccessDeniedHandler implements AccessDeniedHandler {
 
     private final ObjectMapper objectMapper;
-
-    public RestAccessDeniedHandler(ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
-    }
+    private final MessageSource messageSource;
 
     @Override
     public void handle(
@@ -26,15 +28,18 @@ public class RestAccessDeniedHandler implements AccessDeniedHandler {
             HttpServletResponse response,
             @NonNull AccessDeniedException exception
     ) throws IOException, ServletException {
-
-        ErrorResponse errorResponse = new ErrorResponse(
+        String message = messageSource.getMessage(
+                "auth.access-denied",
+                null,
+                request.getLocale());
+        ApiError apiError = new ApiError(
                 HttpStatus.FORBIDDEN.value(),
-                "You do not have permission to access this resource",
+                message,
                 null
         );
         objectMapper.writeValue(
                 response.getOutputStream(),
-                errorResponse
+                apiError
         );
     }
 }

@@ -1,7 +1,7 @@
 package com.backend.dawwar.features.auth.service.impl;
 
 import com.backend.dawwar.core.security.jwt.JwtService;
-import com.backend.dawwar.features.auth.dto.response.AuthResponse;
+import com.backend.dawwar.features.auth.dto.response.TokenResponseDto;
 import com.backend.dawwar.features.auth.entity.RefreshToken;
 import com.backend.dawwar.features.auth.repository.RefreshTokenRepository;
 import com.backend.dawwar.features.auth.service.IRefreshTokenService;
@@ -43,14 +43,14 @@ public class RefreshTokenServiceImpl implements IRefreshTokenService {
     // Issue the initial token pair after successful OTP verification.
     @Transactional
     @Override
-    public AuthResponse issueTokens(UUID userId) {
+    public TokenResponseDto issueTokens(UUID userId) {
 
         String refreshToken = generateRefreshToken();
 
         saveRefreshToken(userId, refreshToken);
 
         String accessToken = jwtService.generateAccessToken(userId);
-        return new AuthResponse(
+        return new TokenResponseDto(
                 accessToken,
                 refreshToken,
                 jwtService.getAccessTokenExpirationSeconds()
@@ -60,7 +60,7 @@ public class RefreshTokenServiceImpl implements IRefreshTokenService {
     // Rotate the refresh token and issue a new access token.
     @Transactional
     @Override
-    public AuthResponse refresh(String rawRefreshToken) {
+    public TokenResponseDto refresh(String rawRefreshToken) {
 
         String tokenHash = hashToken(rawRefreshToken);
 
@@ -85,7 +85,7 @@ public class RefreshTokenServiceImpl implements IRefreshTokenService {
 
         String newAccessToken = jwtService.generateAccessToken(userId);
 
-        return new AuthResponse(
+        return new TokenResponseDto(
                 newAccessToken,
                 newRefreshToken,
                 jwtService.getAccessTokenExpirationSeconds()
@@ -159,7 +159,7 @@ public class RefreshTokenServiceImpl implements IRefreshTokenService {
     private ResponseStatusException invalidRefreshToken() {
         return new ResponseStatusException(
                 HttpStatus.UNAUTHORIZED,
-                "Invalid or expired refresh token"
+                "auth.refresh-token.invalid"
         );
     }
 }

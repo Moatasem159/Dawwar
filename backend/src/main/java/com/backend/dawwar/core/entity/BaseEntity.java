@@ -24,14 +24,8 @@ public class BaseEntity {
     @CreationTimestamp
     @Column(name = "CREATED_AT", nullable = false, updatable = false)
     private Instant createdAt;
-    @CreatedBy
-    @Column(name = "CREATED_BY", nullable = false, length = 20, updatable = false)
-    private String createdBy;
     @LastModifiedDate
     @UpdateTimestamp
     @Column(name = "UPDATED_AT", insertable = false)
     private Instant updatedAt;
-    @LastModifiedBy
-    @Column(name = "UPDATED_BY", length = 20, insertable = false)
-    private String updatedBy;
 }

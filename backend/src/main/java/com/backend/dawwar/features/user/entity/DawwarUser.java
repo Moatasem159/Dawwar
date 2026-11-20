@@ -12,7 +12,7 @@ import java.util.UUID;
 @Setter
 @Getter
 @Entity
-@Table(name = "users")
+@Table(name = "dawwar_users")
 public class DawwarUser extends BaseEntity {
 
     @Id
