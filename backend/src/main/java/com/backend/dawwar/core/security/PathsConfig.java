@@ -11,6 +11,7 @@ public class PathsConfig {
     public List<String> publicPaths() {
         return List.of(
                 "/api/auth/**",
+                "/error",
                 "/api/swagger-ui.html",
                 "/swagger-ui/**",
                 "/api/v3/api-docs/**",

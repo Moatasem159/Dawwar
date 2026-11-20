@@ -28,8 +28,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final List<String> publicPaths;
     private final JwtService jwtService;
 
-
-
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,
@@ -80,7 +78,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     }
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        String path = request.getRequestURI();
+        String path = request.getServletPath();
         return publicPaths.stream().anyMatch(publicPath ->
                 pathMatcher.match(publicPath, path));
     }

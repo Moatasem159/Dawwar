@@ -9,13 +9,13 @@ CREATE TABLE dawwar_users (
 
     email VARCHAR(255),
 
-    phone_verified_at TIMESTAMP NOT NULL,
+    phone_verified_at TIMESTAMPTZ NOT NULL,
 
-    email_verified_at TIMESTAMP,
+    email_verified_at TIMESTAMPTZ,
 
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT uq_users_phone_number
         UNIQUE (phone_number),

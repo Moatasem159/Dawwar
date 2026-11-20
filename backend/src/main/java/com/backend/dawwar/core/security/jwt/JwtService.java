@@ -1,38 +1,27 @@
 package com.backend.dawwar.core.security.jwt;
+
+import com.backend.dawwar.features.auth.service.token.TokenProperties;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
-
 import io.jsonwebtoken.security.Keys;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.UUID;
 
-@Service
+@Component
+@RequiredArgsConstructor
 public class JwtService {
-
     private final SecretKey secretKey;
-    private final long accessTokenExpiration;
-
-    public JwtService(
-            @Value("${security.jwt.secret}") String secret,
-            @Value("${security.jwt.access-token-expiration}") long accessTokenExpiration
-    ) {
-        this.secretKey =  Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
-        this.accessTokenExpiration = accessTokenExpiration;
-    }
-
+    private final TokenProperties tokenProperties;
     // Generate a JWT access token for a user.
     public String generateAccessToken(UUID userId) {
-
         Date now = new Date();
-        Date expiration = new Date(
-                now.getTime() + accessTokenExpiration
-        );
-
+        Date expiration = new Date(now.getTime() + tokenProperties.accessTokenExpiry().toMillis());
         return Jwts.builder()
                 .subject(userId.toString())
                 .issuedAt(now)
@@ -51,12 +40,9 @@ public class JwtService {
 
     // Validate the token and ensure it belongs to the expected user.
     public boolean isTokenValid(String token, UUID userId) {
-
         try {
             UUID tokenUserId = extractUserId(token);
-
             return tokenUserId.equals(userId);
-
         } catch (JwtException | IllegalArgumentException exception) {
             return false;
         }
@@ -72,7 +58,7 @@ public class JwtService {
     }
 
     public long getAccessTokenExpirationSeconds() {
-        return accessTokenExpiration / 1000;
+        return tokenProperties.accessTokenExpiry().toSeconds();
     }
 }
 

@@ -4,12 +4,12 @@ CREATE TABLE otp_verification
     phone_number      VARCHAR(20)  NOT NULL,
     country_code      VARCHAR(5)   NOT NULL,
     otp_hash          VARCHAR(255) NOT NULL,
-    expires_at        TIMESTAMP  NOT NULL,
+    expires_at        TIMESTAMPTZ  NOT NULL,
     attempt_count     INT          NOT NULL DEFAULT 0,
-    verified_at       TIMESTAMP,
-    consumed_at       TIMESTAMP,
-    created_at        TIMESTAMP  NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at        TIMESTAMP  NOT NULL DEFAULT CURRENT_TIMESTAMP
+    verified_at       TIMESTAMPTZ,
+    consumed_at       TIMESTAMPTZ,
+    created_at        TIMESTAMPTZ  NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at        TIMESTAMPTZ  NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE INDEX idx_otp_verification_country_code_phone_number ON otp_verification (country_code, phone_number);

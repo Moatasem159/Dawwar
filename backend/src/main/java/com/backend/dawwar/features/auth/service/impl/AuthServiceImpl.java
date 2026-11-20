@@ -19,6 +19,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -42,11 +43,9 @@ public class AuthServiceImpl implements IAuthService {
     public TokenResponseDto verifyOtp(VerifyOtpRequestDto request) {
         ParsedPhoneNumber phone = phoneNumberService.parse(request.countryCode(), request.phoneNumber());
         otpService.verifyOtp(phone.regionCode(), phone.nationalNumber(), request.otp());
-
-
         DawwarUser user = userRepository.findByCountryCodeAndPhoneNumber(request.countryCode(), request.phoneNumber())
                 .orElseGet(() -> createUser(request));
-        return refreshTokenService.issueTokens(user.getId());
+        return refreshTokenService.generateAuthTokens(user.getId(), UUID.randomUUID().toString());
     }
     private DawwarUser createUser(VerifyOtpRequestDto request) {
         DawwarUser user = new DawwarUser();

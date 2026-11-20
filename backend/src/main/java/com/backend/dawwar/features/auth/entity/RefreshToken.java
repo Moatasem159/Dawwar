@@ -1,10 +1,6 @@
 package com.backend.dawwar.features.auth.entity;
-
-
-import com.backend.dawwar.features.user.entity.DawwarUser;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -16,25 +12,28 @@ import java.util.UUID;
                 @Index(
                         name = "idx_refresh_tokens_user_id",
                         columnList = "user_id"
+                ),
+                @Index(
+                        name = "idx_refresh_token_family_id",
+                        columnList = "family_id"
                 )
         }
 )
-@Setter
 @Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class RefreshToken {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(
-            name = "user_id",
-            nullable = false,
-            foreignKey = @ForeignKey(name = "fk_refresh_tokens_user")
-    )
-    private DawwarUser user;
-
+    @Column(name = "user_id", nullable = false)
+    private UUID userId;
+    @Column(name = "family_id", nullable = false, length = 36)
+    private String familyId;
     @Column(name = "token_hash", nullable = false, unique = true, length = 64)
     private String tokenHash;
 
@@ -46,21 +45,11 @@ public class RefreshToken {
 
     @Column(name = "revoked_at")
     private Instant revokedAt;
-
-
-    public boolean isExpired() {
-        return !expiresAt.isAfter(Instant.now());
+    public boolean isExpired(Instant now) {
+        return !expiresAt.isAfter(now);
     }
 
     public boolean isRevoked() {
         return revokedAt != null;
-    }
-
-    public boolean isActive() {
-        return !isExpired() && !isRevoked();
-    }
-
-    public void revoke() {
-        this.revokedAt = Instant.now();
     }
 }
