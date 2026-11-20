@@ -4,7 +4,7 @@ import com.backend.dawwar.core.security.jwt.JwtService;
 import com.backend.dawwar.features.auth.dto.response.TokenResponseDto;
 import com.backend.dawwar.features.auth.entity.RefreshToken;
 import com.backend.dawwar.features.auth.repository.RefreshTokenRepository;
-import com.backend.dawwar.features.auth.service.IRefreshTokenService;
+import com.backend.dawwar.features.auth.service.token.IRefreshTokenService;
 import com.backend.dawwar.features.user.entity.DawwarUser;
 import com.backend.dawwar.features.user.repository.DawwarUserRepository;
 import jakarta.persistence.EntityNotFoundException;

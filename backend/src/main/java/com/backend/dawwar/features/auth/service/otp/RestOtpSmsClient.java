@@ -1,6 +1,6 @@
 //package com.backend.dawwar.features.auth.service.otp;
 //
-//import com.backend.dawwar.features.auth.entity.OtpProperties;
+//import com.backend.dawwar.features.auth.service.otp.OtpProperties;
 //import lombok.RequiredArgsConstructor;
 //import org.springframework.stereotype.Component;
 //import org.springframework.web.client.RestClient;

@@ -1,11 +1,7 @@
-package com.backend.dawwar.features.auth.entity;
-
+package com.backend.dawwar.features.auth.service.otp;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
-import org.springframework.context.annotation.Configuration;
-
 import java.time.Duration;
-
 @ConfigurationProperties(prefix = "otp")
 public record OtpProperties(
         @DefaultValue("6") int length,

@@ -1,6 +1,5 @@
 package com.backend.dawwar.features.auth.service.otp;
 
-import com.backend.dawwar.features.auth.entity.OtpProperties;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;

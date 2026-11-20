@@ -1,17 +1,12 @@
 package com.backend.dawwar.core.web;
 
-import com.backend.dawwar.features.auth.entity.OtpProperties;
+import com.backend.dawwar.features.auth.service.otp.OtpProperties;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.MediaType;
-import org.springframework.http.client.JdkClientHttpRequestFactory;
-import org.springframework.web.client.RestClient;
 import org.springframework.web.servlet.config.annotation.ApiVersionConfigurer;
 import org.springframework.web.servlet.config.annotation.PathMatchConfigurer;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-
-import java.net.http.HttpClient;
 
 @Configuration
 @RequiredArgsConstructor

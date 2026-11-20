@@ -10,7 +10,7 @@ import com.backend.dawwar.features.auth.dto.response.SendOtpResponseDto;
 import com.backend.dawwar.features.auth.exception.PhoneNumberAlreadyRegisteredException;
 import com.backend.dawwar.features.auth.service.IAuthService;
 import com.backend.dawwar.features.auth.service.otp.IOtpService;
-import com.backend.dawwar.features.auth.service.IRefreshTokenService;
+import com.backend.dawwar.features.auth.service.token.IRefreshTokenService;
 import com.backend.dawwar.features.auth.service.phone.PhoneNumberService;
 import com.backend.dawwar.features.auth.service.phone.PhoneNumberService.ParsedPhoneNumber;
 import com.backend.dawwar.features.user.entity.DawwarUser;

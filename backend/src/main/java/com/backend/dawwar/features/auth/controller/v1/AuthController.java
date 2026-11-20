@@ -8,7 +8,7 @@ import com.backend.dawwar.features.auth.dto.request.VerifyOtpRequestDto;
 import com.backend.dawwar.features.auth.dto.response.TokenResponseDto;
 import com.backend.dawwar.features.auth.dto.response.SendOtpResponseDto;
 import com.backend.dawwar.features.auth.service.IAuthService;
-import com.backend.dawwar.features.auth.service.IRefreshTokenService;
+import com.backend.dawwar.features.auth.service.token.IRefreshTokenService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;

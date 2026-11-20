@@ -1,5 +1,4 @@
 package com.backend.dawwar.features.auth.service.otp;
-import com.backend.dawwar.features.auth.entity.OtpProperties;
 import com.backend.dawwar.features.auth.entity.OtpVerification;
 import com.backend.dawwar.features.auth.exception.InvalidOtpException;
 import com.backend.dawwar.features.auth.exception.OtpRateLimitExceededException;

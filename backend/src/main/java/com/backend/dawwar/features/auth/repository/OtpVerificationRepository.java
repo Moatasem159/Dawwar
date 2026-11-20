@@ -16,7 +16,7 @@ public interface OtpVerificationRepository
             String countryCode, String phoneNumber
     );
 
-    long countByCountryCodeAndPhoneNumberAndCreatedAtAfter(
+    int countByCountryCodeAndPhoneNumberAndCreatedAtAfter(
             String countryCode, String phoneNumber, Instant after);
 
     /**

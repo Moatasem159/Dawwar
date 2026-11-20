@@ -4,7 +4,6 @@ package com.backend.dawwar.features.auth.service.otp;
 import java.time.Instant;
 
 import com.backend.dawwar.core.util.TransactionLocks;
-import com.backend.dawwar.features.auth.entity.OtpProperties;
 import com.backend.dawwar.features.auth.entity.OtpVerification;
 import com.backend.dawwar.features.auth.exception.OtpGenerationRateLimitExceededException;
 import com.backend.dawwar.features.auth.repository.OtpVerificationRepository;
@@ -48,7 +47,7 @@ public class OtpRequestLimiter {
                         throw new OtpGenerationRateLimitExceededException("auth.otp.cooldown");
                     }
                 });
-        long recentCount = otpVerificationRepository.countByCountryCodeAndPhoneNumberAndCreatedAtAfter(
+        int recentCount = otpVerificationRepository.countByCountryCodeAndPhoneNumberAndCreatedAtAfter(
                 countryCode, phoneNumber, now.minus(generation.window()));
         if (recentCount >= generation.maxPerWindow()) {
             throw new OtpGenerationRateLimitExceededException("auth.otp.requestLimitExceeded");
