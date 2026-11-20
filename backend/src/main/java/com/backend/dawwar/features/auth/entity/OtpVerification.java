@@ -9,7 +9,7 @@ import java.time.Instant;
 
 @Entity
 @Table(
-        name = "otp_challenges",
+        name = "otp_verification",
         indexes = {
                 @Index(
                         name = "idx_otp_phone_created",
@@ -27,11 +27,11 @@ public class OtpVerification {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name = "phone_number", nullable = false, length = 16)
+    @Column(name = "phone_number", nullable = false, length = 20)
     private String phoneNumber;
     @Column(name = "country_code", nullable = false, length = 5)
     private String countryCode;
-    @Column(name = "otp_hash", nullable = false, length = 64)
+    @Column(name = "otp_hash", nullable = false, length = 255)
     private String otpHash;
     @Column(name = "expires_at", nullable = false)
     private Instant expiresAt;

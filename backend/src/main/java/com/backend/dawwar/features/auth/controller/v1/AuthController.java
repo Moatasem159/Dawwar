@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Auth", description = "Authentication end points")
 @RestController
-@RequestMapping(value = "/auth", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/auth", consumes = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 public class AuthController {
 
@@ -33,7 +33,7 @@ public class AuthController {
     private final IAuthService authService;
 
 
-    @PostMapping(value = "/otp/request", version = "1.0", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping(value = "/otp/request", version = "1.0", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.ACCEPTED)
     @Operation(
             summary = "Send a signup/signin OTP",
@@ -60,7 +60,7 @@ public class AuthController {
         return ResponseEntity.ok(authService.requestOtp(request));
     }
 
-    @PostMapping(value = "/otp/verify", version = "1", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping(value = "/otp/verify", version = "1", consumes = MediaType.APPLICATION_JSON_VALUE)
     @Operation(
             summary = "Verify a  signup/signin OTP",
             description = "Checks the OTP sent to the phone number and, on success, issues a Access token and refresh token"
@@ -82,7 +82,7 @@ public class AuthController {
         return ResponseEntity.ok(authService.verifyOtp(request));
     }
 
-    @PostMapping(value = "/token/refresh", version = "1", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping(value = "/token/refresh", version = "1", consumes = MediaType.APPLICATION_JSON_VALUE)
     @Operation(
             summary = "Ask for new access token",
             description = "Invalidate the old refresh token and generate access token and refresh token"

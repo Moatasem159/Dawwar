@@ -9,6 +9,7 @@ public record OtpProperties(
         @DefaultValue("5") int maxAttempts,
         @DefaultValue("${OTP_PEPPER}") String pepper,
         Sms sms,
+        @DefaultValue
         Generation generation
 ) {
 

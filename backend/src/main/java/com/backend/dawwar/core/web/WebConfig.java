@@ -14,7 +14,7 @@ public class WebConfig implements WebMvcConfigurer {
     private final OtpProperties otpProperties;
     @Override
     public void configureApiVersioning(ApiVersionConfigurer configurer) {
-        configurer.useMediaTypeParameter(MediaType.parseMediaType("application/vnd.eazyapp+json"), "v")
+        configurer.useMediaTypeParameter(MediaType.parseMediaType("application/vnd.dawwar+json"), "v")
                 .addSupportedVersions("1.0","2.0","3.0").setDefaultVersion("1.0");
     }
 

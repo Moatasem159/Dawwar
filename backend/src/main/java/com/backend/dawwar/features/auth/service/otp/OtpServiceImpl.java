@@ -63,30 +63,6 @@ public class OtpServiceImpl implements IOtpService {
         }
         otpRepository.markVerified(otpVerification.getId(), now);
     }
-    public void redeemOtp(String countryCode, String phoneNumber, String otp) {
-        OtpVerification otpVerification = latestFor(countryCode, phoneNumber)
-                .orElseThrow(() -> new InvalidOtpException("auth.otp.noRequestOtp"));
-
-        Instant now = Instant.now();
-
-        if (otpVerification.isExpired(now)) {
-            throw new InvalidOtpException("auth.otp.invalid");
-        }
-        if (otpRepository.takeAttempt(otpVerification.getId(), otpProperties.maxAttempts(), now) == 0) {
-            throw new OtpRateLimitExceededException("auth.otp.attemptLimitExceeded");
-        }
-        String suppliedHash = hashOtp(phoneNumber, otp);
-        boolean matches = MessageDigest.isEqual(
-                suppliedHash.getBytes(StandardCharsets.UTF_8),
-                otpVerification.getOtpHash().getBytes(StandardCharsets.UTF_8)
-        );
-        if (!matches) {
-            throw new InvalidOtpException("auth.otp.invalid");
-        }
-        if (otpRepository.spend(otpVerification.getId(), now) == 0) {
-            throw new InvalidOtpException("auth.otp.used");
-        }
-    }
 
 
     private Optional<OtpVerification> latestFor(String countryCode, String phoneNumber) {

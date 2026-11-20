@@ -35,14 +35,14 @@ public class AuthServiceImpl implements IAuthService {
     public SendOtpResponseDto requestOtp(SendOtpRequestDto request) {
         ParsedPhoneNumber phone = phoneNumberService.parse(request.countryCode(), request.phoneNumber());
         assertPhoneNumberNotRegistered(phone.regionCode(), phone.nationalNumber());
-        long expiresInSeconds = otpService.sendOtp(phone.regionCode(), phone.nationalNumber(), phone.e164());
+        long expiresInSeconds = otpService.sendOtp(phone.nationalNumber(),phone.regionCode(),  phone.e164());
         return new SendOtpResponseDto(messageService.get("auth.otp.sent"), expiresInSeconds);
     }
 
     @Override
     public TokenResponseDto verifyOtp(VerifyOtpRequestDto request) {
         ParsedPhoneNumber phone = phoneNumberService.parse(request.countryCode(), request.phoneNumber());
-        otpService.verifyOtp(phone.regionCode(), phone.nationalNumber(), request.otp());
+        otpService.verifyOtp( phone.nationalNumber(),phone.regionCode(), request.otp());
         DawwarUser user = userRepository.findByCountryCodeAndPhoneNumber(request.countryCode(), request.phoneNumber())
                 .orElseGet(() -> createUser(request));
         return refreshTokenService.generateAuthTokens(user.getId(), UUID.randomUUID().toString());
