@@ -8,7 +8,6 @@ import java.util.UUID;
 @Service
 public interface IRefreshTokenService {
     TokenResponseDto generateAuthTokens(UUID userId,String familyId);
-
     TokenResponseDto refresh(String rawRefreshToken);
     void revoke(String rawRefreshToken);
 }

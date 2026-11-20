@@ -1,32 +1,32 @@
 package com.backend.dawwar.core.security.jwt;
-
 import com.backend.dawwar.features.auth.service.token.TokenProperties;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.security.Keys;
+import io.jsonwebtoken.io.Decoders;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-
-import javax.crypto.SecretKey;
-import java.nio.charset.StandardCharsets;
+import javax.crypto.spec.SecretKeySpec;
 import java.util.Date;
 import java.util.UUID;
-
 @Component
 @RequiredArgsConstructor
 public class JwtService {
-    private final SecretKey secretKey;
     private final TokenProperties tokenProperties;
+    private static final String HMAC_ALGORITHM = "HmacSHA256";
     // Generate a JWT access token for a user.
     public String generateAccessToken(UUID userId) {
         Date now = new Date();
         Date expiration = new Date(now.getTime() + tokenProperties.accessTokenExpiry().toMillis());
+        SecretKeySpec key = new SecretKeySpec(
+                Decoders.BASE64.decode(tokenProperties.secret()),
+                HMAC_ALGORITHM
+        );
         return Jwts.builder()
                 .subject(userId.toString())
                 .issuedAt(now)
                 .expiration(expiration)
-                .signWith(secretKey)
+                .signWith(key)
                 .compact();
     }
 
@@ -50,15 +50,15 @@ public class JwtService {
 
     // Parse and verify the token signature.
     private Claims extractClaims(String token) {
+        SecretKeySpec key = new SecretKeySpec(
+                Decoders.BASE64.decode(tokenProperties.secret()),
+                HMAC_ALGORITHM
+        );
         return Jwts.parser()
-                .verifyWith(secretKey)
+                .verifyWith(key)
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
-    }
-
-    public long getAccessTokenExpirationSeconds() {
-        return tokenProperties.accessTokenExpiry().toSeconds();
     }
 }
 
