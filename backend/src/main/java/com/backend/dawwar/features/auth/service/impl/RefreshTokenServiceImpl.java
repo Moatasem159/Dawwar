@@ -52,8 +52,7 @@ public class RefreshTokenServiceImpl implements IRefreshTokenService {
         String accessToken = jwtService.generateAccessToken(userId);
         return new TokenResponseDto(
                 accessToken,
-                refreshToken,
-                jwtService.getAccessTokenExpirationSeconds()
+                refreshToken
         );
     }
 
@@ -87,8 +86,7 @@ public class RefreshTokenServiceImpl implements IRefreshTokenService {
 
         return new TokenResponseDto(
                 newAccessToken,
-                newRefreshToken,
-                jwtService.getAccessTokenExpirationSeconds()
+                newRefreshToken
         );
     }
 
