@@ -39,14 +39,14 @@ public class OtpServiceImpl implements IOtpService {
             otpRequestLimiter.release(reservation);
             throw e;
         }
-        String otpHash = hashOtp(phoneNumber, otp);
+        String otpHash = hashOtp(phoneNumber,countryCode,otp);
         Instant expiresAt = now.plus(otpProperties.expiry());
         otpRepository.activate(reservation.getId(), otpHash, expiresAt, now);
         return otpProperties.expiry().toSeconds();
     }
 
     @Override
-    @Transactional
+    @Transactional(noRollbackFor = {InvalidOtpException.class, OtpRateLimitExceededException.class})
     public void verifyOtp(String phoneNumber, String countryCode, String otp) {
         OtpVerification otpVerification = latestFor(countryCode, phoneNumber).orElseThrow(() -> new InvalidOtpException("otp.noRequestOtp"));
         Instant now = Instant.now();
@@ -56,7 +56,7 @@ public class OtpServiceImpl implements IOtpService {
         if (otpRepository.takeAttempt(otpVerification.getId(), otpProperties.maxAttempts(), now) == 0) {
             throw new OtpRateLimitExceededException("otp.attemptLimitExceeded");
         }
-        String suppliedHash = hashOtp(phoneNumber, otp);
+        String suppliedHash = hashOtp(phoneNumber,countryCode, otp);
         boolean matches = MessageDigest.isEqual(
                 suppliedHash.getBytes(StandardCharsets.UTF_8),
                 otpVerification.getOtpHash().getBytes(StandardCharsets.UTF_8)
@@ -73,7 +73,7 @@ public class OtpServiceImpl implements IOtpService {
                 countryCode, phoneNumber);
     }
 
-    private String hashOtp(String phoneNumber, String otp) {
+    private String hashOtp(String phoneNumber, String countryCode ,String otp) {
         try {
             Mac mac = Mac.getInstance(HMAC_ALGORITHM);
             SecretKeySpec key = new SecretKeySpec(
@@ -81,7 +81,7 @@ public class OtpServiceImpl implements IOtpService {
                     HMAC_ALGORITHM
             );
             mac.init(key);
-            byte[] input = (phoneNumber + ":" + otp)
+            byte[] input = (countryCode + phoneNumber + ":" + otp)
                     .getBytes(StandardCharsets.UTF_8);
             byte[] hash = mac.doFinal(input);
             return HexFormat.of().formatHex(hash);
