@@ -1,4 +1,5 @@
 package com.backend.dawwar.features.auth.service.otp;
+
 import com.backend.dawwar.features.auth.entity.OtpVerification;
 import com.backend.dawwar.features.auth.exception.InvalidOtpException;
 import com.backend.dawwar.features.auth.exception.OtpRateLimitExceededException;
@@ -7,6 +8,7 @@ import io.jsonwebtoken.io.Decoders;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
@@ -24,6 +26,7 @@ public class OtpServiceImpl implements IOtpService {
     private final OtpRequestLimiter otpRequestLimiter;
     private final IOtpProvider otpProvider;
     private final OtpProperties otpProperties;
+
     @Override
     @Transactional
     public long sendOtp(String phoneNumber, String countryCode, String e164PhoneNumber) {
@@ -41,17 +44,17 @@ public class OtpServiceImpl implements IOtpService {
         otpRepository.activate(reservation.getId(), otpHash, expiresAt, now);
         return otpProperties.expiry().toSeconds();
     }
+
     @Override
     @Transactional
     public void verifyOtp(String phoneNumber, String countryCode, String otp) {
-        OtpVerification otpVerification = latestFor(countryCode, phoneNumber)
-                .orElseThrow(() -> new InvalidOtpException("auth.otp.noRequestOtp"));
+        OtpVerification otpVerification = latestFor(countryCode, phoneNumber).orElseThrow(() -> new InvalidOtpException("otp.noRequestOtp"));
         Instant now = Instant.now();
         if (otpVerification.isExpired(now)) {
-            throw new InvalidOtpException("auth.otp.expired");
+            throw new InvalidOtpException("otp.expired");
         }
         if (otpRepository.takeAttempt(otpVerification.getId(), otpProperties.maxAttempts(), now) == 0) {
-            throw new OtpRateLimitExceededException("auth.otp.attemptLimitExceeded");
+            throw new OtpRateLimitExceededException("otp.attemptLimitExceeded");
         }
         String suppliedHash = hashOtp(phoneNumber, otp);
         boolean matches = MessageDigest.isEqual(
@@ -59,9 +62,9 @@ public class OtpServiceImpl implements IOtpService {
                 otpVerification.getOtpHash().getBytes(StandardCharsets.UTF_8)
         );
         if (!matches) {
-            throw new InvalidOtpException("auth.otp.invalid");
+            throw new InvalidOtpException("otp.invalid");
         }
-        otpRepository.markVerified(otpVerification.getId(), now);
+        otpRepository.markAsUsed(otpVerification.getId(), now);
     }
 
 

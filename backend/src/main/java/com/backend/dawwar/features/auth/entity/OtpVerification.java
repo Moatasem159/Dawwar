@@ -31,7 +31,7 @@ public class OtpVerification {
     private String phoneNumber;
     @Column(name = "country_code", nullable = false, length = 5)
     private String countryCode;
-    @Column(name = "otp_hash", nullable = false, length = 255)
+    @Column(name = "otp_hash", nullable = false)
     private String otpHash;
     @Column(name = "expires_at", nullable = false)
     private Instant expiresAt;
@@ -49,21 +49,5 @@ public class OtpVerification {
 
     public boolean isExpired(Instant now) {
         return now.isAfter(expiresAt);
-    }
-
-    public boolean isVerified() {
-        return verifiedAt != null;
-    }
-
-    public boolean isConsumed() {
-        return consumedAt != null;
-    }
-
-    public void incrementAttempts() {
-        attemptCount++;
-    }
-
-    public void markVerified() {
-        verifiedAt = Instant.now();
     }
 }

@@ -5,7 +5,7 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 
 import java.time.Duration;
 
-@ConfigurationProperties(prefix = "token")
+@ConfigurationProperties(prefix = "jwt")
 public record TokenProperties(
         @DefaultValue("15m")
         Duration accessTokenExpiry,

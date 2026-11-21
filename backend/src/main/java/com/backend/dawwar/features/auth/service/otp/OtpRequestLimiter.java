@@ -44,13 +44,13 @@ public class OtpRequestLimiter {
                 .ifPresent(latest -> {
                     if (latest.getCreatedAt() != null
                             && latest.getCreatedAt().isAfter(now.minus(generation.cooldown()))) {
-                        throw new OtpGenerationRateLimitExceededException("auth.otp.cooldown");
+                        throw new OtpGenerationRateLimitExceededException("otp.cooldown");
                     }
                 });
         int recentCount = otpVerificationRepository.countByCountryCodeAndPhoneNumberAndCreatedAtAfter(
                 countryCode, phoneNumber, now.minus(generation.window()));
         if (recentCount >= generation.maxPerWindow()) {
-            throw new OtpGenerationRateLimitExceededException("auth.otp.requestLimitExceeded");
+            throw new OtpGenerationRateLimitExceededException("otp.requestLimitExceeded");
         }
 
         return otpVerificationRepository.save(OtpVerification.builder()

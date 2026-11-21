@@ -1,7 +1,9 @@
 package com.backend.dawwar.features.user.entity;
 
 import com.backend.dawwar.core.entity.BaseEntity;
+import com.backend.dawwar.features.auth.entity.Role;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -35,6 +37,10 @@ public class DawwarUser extends BaseEntity {
     @Column(name = "email")
     private String email;
 
+    @NotNull
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @JoinColumn(name = "role_id", nullable = false)
+    private Role role;
     @Column(
             name = "phone_verified_at",
             nullable = false

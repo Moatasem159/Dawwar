@@ -7,6 +7,7 @@ import com.backend.dawwar.features.auth.dto.request.SendOtpRequestDto;
 import com.backend.dawwar.features.auth.dto.request.VerifyOtpRequestDto;
 import com.backend.dawwar.features.auth.dto.response.TokenResponseDto;
 import com.backend.dawwar.features.auth.dto.response.SendOtpResponseDto;
+import com.backend.dawwar.features.auth.dto.response.VerifyOtpResponseDto;
 import com.backend.dawwar.features.auth.service.IAuthService;
 import com.backend.dawwar.features.auth.service.token.IRefreshTokenService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -24,7 +25,7 @@ import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Auth", description = "Authentication end points")
 @RestController
-@RequestMapping(value = "/auth", consumes = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/auth", consumes = MediaType.APPLICATION_JSON_VALUE, version = "1")
 @RequiredArgsConstructor
 public class AuthController {
 
@@ -33,10 +34,10 @@ public class AuthController {
     private final IAuthService authService;
 
 
-    @PostMapping(value = "/otp/request", version = "1.0", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping(value = "/login", version = "1.0", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.ACCEPTED)
     @Operation(
-            summary = "Send a signup/signin OTP",
+            summary = "Send request for otp to login or sign up",
             description = "Generates a one-time code and sends it by SMS to the given phone number. "
                     + "Fails if the phone number is already registered. Call again to resend."
     )
@@ -54,19 +55,19 @@ public class AuthController {
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ApiError.class)))
     })
-    public ResponseEntity<SendOtpResponseDto> requestOtp(
+    public ResponseEntity<SendOtpResponseDto> login(
             @Valid @RequestBody SendOtpRequestDto request
     ) {
-        return ResponseEntity.ok(authService.requestOtp(request));
+        return ResponseEntity.ok(authService.login(request));
     }
 
-    @PostMapping(value = "/otp/verify", version = "1", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping(value = "/verify", version = "1", consumes = MediaType.APPLICATION_JSON_VALUE)
     @Operation(
             summary = "Verify a  signup/signin OTP",
             description = "Checks the OTP sent to the phone number and, on success, issues a Access token and refresh token"
     )
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "OTP verified, signup token issued",
+            @ApiResponse(responseCode = "200", description = "OTP verified, tokens issued",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = TokenResponseDto.class))),
             @ApiResponse(responseCode = "400", description = "Incorrect or expired OTP",
@@ -76,7 +77,7 @@ public class AuthController {
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = ApiError.class)))
     })
-    public ResponseEntity<TokenResponseDto> verifyOtp(
+    public ResponseEntity<VerifyOtpResponseDto> verify(
             @Valid @RequestBody VerifyOtpRequestDto request
     ) {
         return ResponseEntity.ok(authService.verifyOtp(request));
@@ -99,11 +100,16 @@ public class AuthController {
     }
 
     @PostMapping(value = "/logout", version = "1")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(
+            summary = "Log out",
+            description = "Ends the session the refresh token belongs to"
+    )
+    @ApiResponse(responseCode = "204", description = "Logged out (also returned for unknown tokens)")
     public ResponseEntity<Void> logout(
             @Valid @RequestBody RefreshTokenRequestDto request
     ) {
-        refreshTokenService.revoke(request.refreshToken());
-
+        authService.logout(request);
         return ResponseEntity.noContent().build();
     }
 }

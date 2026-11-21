@@ -17,7 +17,7 @@ public record OtpProperties(
     }
 
     public record Generation(
-            @DefaultValue("3m") Duration cooldown,
+            @DefaultValue("3s") Duration cooldown,
             @DefaultValue("5") int maxPerWindow,
             @DefaultValue("1h") Duration window
     ) {

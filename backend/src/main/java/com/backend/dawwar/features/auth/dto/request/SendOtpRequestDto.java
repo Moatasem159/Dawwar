@@ -10,10 +10,10 @@ public record SendOtpRequestDto(
                 description = "2-letter CLDR/ISO 3166-1 region code",
                 example = "EG"
         )
-        @NotBlank(message = "{validation.country-code.required}")
+        @NotBlank(message = "{country-code.required}")
         @Pattern(
                 regexp = "^[A-Z]{2}$",
-                message = "{validation.country-code.invalid}"
+                message = "{country-code.invalid}"
         )
         String countryCode,
 
@@ -21,8 +21,8 @@ public record SendOtpRequestDto(
                 description = "Phone number as typed by the user, without the country calling code",
                 example = "01115487956"
         )
-        @NotBlank(message = "{validation.phone.required}")
-        @Pattern( regexp = "^[0-9](?:[0-9 ()-]*[0-9]){6,14}$", message = "{validation.phone.invalid}")
+        @NotBlank(message = "{phone.required}")
+        @Pattern( regexp = "^[0-9](?:[0-9 ()-]*[0-9]){6,14}$", message = "{phone.invalid}")
         String phoneNumber
 ) {
 }

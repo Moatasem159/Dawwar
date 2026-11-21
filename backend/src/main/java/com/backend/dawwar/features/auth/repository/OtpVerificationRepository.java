@@ -42,21 +42,9 @@ public interface OtpVerificationRepository
             + "WHERE o.id = :id")
     void activate(Long id, String otpHash, Instant expiresAt, Instant now);
 
-    /**
-     * Spends a code that hasn't been used for anything yet: the check and the update are a single
-     * statement, so the same code can't be spent twice by simultaneous requests.
-     *
-     * @return 1 if the code was spent, 0 if it had already been used
-     */
-    @Modifying
-    @Transactional
-    @Query("UPDATE OtpVerification o SET o.consumedAt = :now, o.updatedAt = :now "
-            + "WHERE o.id = :id AND o.verifiedAt IS NULL AND o.consumedAt IS NULL")
-    int spend(Long id, Instant now);
-
     // Targeted updates (rather than saving the whole entity) so a stale copy can't overwrite attempt_count.
     @Modifying
     @Transactional
-    @Query("UPDATE OtpVerification o SET o.verifiedAt = :now, o.updatedAt = :now WHERE o.id = :id")
-    void markVerified(Long id, Instant now);
+    @Query("UPDATE OtpVerification o SET o.verifiedAt = :now, o.consumedAt=:now, o.updatedAt = :now WHERE o.id = :id")
+    void markAsUsed(Long id, Instant now);
 }

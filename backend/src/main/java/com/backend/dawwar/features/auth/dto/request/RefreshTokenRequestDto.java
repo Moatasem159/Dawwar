@@ -6,8 +6,7 @@ import jakarta.validation.constraints.Size;
 
 public record RefreshTokenRequestDto(
         @Schema(description = "Refresh token from the most recent login or refresh")
-        @NotBlank(message = "{validation.refresh-token.required}")
-        @Size(max = 128)
+        @NotBlank(message = "{refresh-token.required}")
         String refreshToken
 ) {
 }

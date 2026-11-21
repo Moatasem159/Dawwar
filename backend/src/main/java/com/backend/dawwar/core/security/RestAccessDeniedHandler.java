@@ -1,6 +1,7 @@
 package com.backend.dawwar.core.security;
 
 import com.backend.dawwar.core.exception.ApiError;
+import com.backend.dawwar.core.l10n.MessageService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -20,7 +21,7 @@ import java.io.IOException;
 public class RestAccessDeniedHandler implements AccessDeniedHandler {
 
     private final ObjectMapper objectMapper;
-    private final MessageSource messageSource;
+    private final MessageService messageService;
 
     @Override
     public void handle(
@@ -28,10 +29,7 @@ public class RestAccessDeniedHandler implements AccessDeniedHandler {
             HttpServletResponse response,
             @NonNull AccessDeniedException exception
     ) throws IOException, ServletException {
-        String message = messageSource.getMessage(
-                "auth.access-denied",
-                null,
-                request.getLocale());
+        String message = messageService.get("access-denied");
         ApiError apiError = new ApiError(
                 HttpStatus.FORBIDDEN.value(),
                 message,

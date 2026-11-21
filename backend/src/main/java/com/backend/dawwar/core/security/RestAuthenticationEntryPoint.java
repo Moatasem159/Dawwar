@@ -1,6 +1,7 @@
 package com.backend.dawwar.core.security;
 
 import com.backend.dawwar.core.exception.ApiError;
+import com.backend.dawwar.core.l10n.MessageService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -20,7 +21,7 @@ import java.io.IOException;
 public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
     private final ObjectMapper objectMapper;
-    private final MessageSource messageSource;
+    private final MessageService messageService;
 
 
     @Override
@@ -30,11 +31,7 @@ public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
             @NonNull AuthenticationException exception
     ) throws IOException, ServletException {
 
-        String message = messageSource.getMessage(
-                "auth.authentication.required",
-                null,
-                request.getLocale()
-        );
+        String message = messageService.get("authentication.required");
         ApiError apiError = new ApiError(
                 HttpStatus.UNAUTHORIZED.value(),
                 message,

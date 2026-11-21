@@ -1,17 +1,14 @@
 package com.backend.dawwar.features.auth.service.token;
-
 import com.backend.dawwar.core.security.jwt.JwtService;
 import com.backend.dawwar.features.auth.dto.response.TokenResponseDto;
 import com.backend.dawwar.features.auth.entity.RefreshToken;
 import com.backend.dawwar.features.auth.exception.InvalidRefreshTokenException;
 import com.backend.dawwar.features.auth.repository.RefreshTokenRepository;
+import com.backend.dawwar.features.user.entity.DawwarUser;
 import com.backend.dawwar.features.user.repository.DawwarUserRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
-
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -28,17 +25,18 @@ public class RefreshTokenServiceImpl implements IRefreshTokenService {
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     private static final int REFRESH_TOKEN_BYTES = 32;
     private final RefreshTokenRepository refreshTokenRepository;
+    private final DawwarUserRepository dawwarUserRepository;
     private final JwtService jwtService;
     private final TokenProperties tokenProperties;
 
     // Issue the initial token pair after successful OTP verification.
     @Transactional
     @Override
-    public TokenResponseDto generateAuthTokens(UUID userId, String familyId) {
+    public TokenResponseDto generateAuthTokens(DawwarUser userId, String familyId) {
         String refreshToken = generateRefreshToken();
         String accessToken = jwtService.generateAccessToken(userId);
-        saveRefreshToken(refreshToken, userId, familyId);
-        return new TokenResponseDto(accessToken, refreshToken);
+        saveRefreshToken(refreshToken, userId.getId(), familyId);
+        return new TokenResponseDto(refreshToken,accessToken);
     }
 
     // Rotate the refresh token and issue a new access token.
@@ -47,16 +45,17 @@ public class RefreshTokenServiceImpl implements IRefreshTokenService {
     public TokenResponseDto refresh(String rawRefreshToken) {
         Instant now = Instant.now();
         String tokenHash = hashToken(rawRefreshToken);
-        RefreshToken current = refreshTokenRepository.findByTokenHashForUpdate(tokenHash).orElseThrow(() -> new InvalidRefreshTokenException("auth.refresh-token.invalid"));
+        RefreshToken current = refreshTokenRepository.findByTokenHashForUpdate(tokenHash).orElseThrow(() -> new InvalidRefreshTokenException("refresh-token.invalid"));
         if (current.isRevoked()) {
             refreshTokenRepository.revokeFamily(current.getFamilyId(), now);
-            throw new InvalidRefreshTokenException("auth.refresh-token.invalid");
+            throw new InvalidRefreshTokenException("refresh-token.invalid");
         }
         if (current.isExpired(now)) {
-            throw new InvalidRefreshTokenException("auth.refresh-token.invalid");
+            throw new InvalidRefreshTokenException("refresh-token.invalid");
         }
+        DawwarUser user =dawwarUserRepository.findById(current.getUserId()).orElseThrow();
         current.setRevokedAt(now);
-        return generateAuthTokens(current.getUserId(), current.getFamilyId());
+        return generateAuthTokens(user, current.getFamilyId());
     }
 
     // Revoke a refresh token during logout.
@@ -103,5 +102,4 @@ public class RefreshTokenServiceImpl implements IRefreshTokenService {
             );
         }
     }
-
 }

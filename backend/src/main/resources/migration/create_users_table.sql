@@ -5,16 +5,15 @@ CREATE TABLE dawwar_users (
     country_code      VARCHAR(5)   NOT NULL,
     display_name      VARCHAR(100),
     email             VARCHAR(255),
-
+    role_id BIGINT NOT NULL,
     phone_verified_at TIMESTAMPTZ  NOT NULL,
     email_verified_at TIMESTAMPTZ,
 
     created_at        TIMESTAMPTZ  NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at        TIMESTAMPTZ  NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
+    CONSTRAINT fk_dawwar_users_role FOREIGN KEY (role_id) REFERENCES roles(id),
     CONSTRAINT uq_dawwar_users_phone_number
         UNIQUE (phone_number),
-
     CONSTRAINT chk_dawwar_users_display_name
         CHECK (
             display_name IS NULL
