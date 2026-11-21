@@ -46,13 +46,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         new JwtAuthenticationToken(principal, token, AuthorityUtils.commaSeparatedStringToAuthorityList(roles));
                 authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request)
                 );
-                SecurityContextHolder.getContext()
-                        .setAuthentication(authentication);
+                SecurityContextHolder.getContext().setAuthentication(authentication);
             }
         } catch (RuntimeException exception) {
             SecurityContextHolder.clearContext();
         }
-
         filterChain.doFilter(request, response);
     }
     @Override

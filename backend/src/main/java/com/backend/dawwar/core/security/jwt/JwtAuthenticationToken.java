@@ -8,31 +8,20 @@ import java.util.Collection;
 
 public class JwtAuthenticationToken extends AbstractAuthenticationToken {
 
-    private final Object principal;
+    private final UserPrincipal principal;
     private final String credentials;
 
-    // Unauthenticated token received from the request.
-    public JwtAuthenticationToken(UserPrincipal principal,String token, Collection<? extends GrantedAuthority> authorities) {
+    public JwtAuthenticationToken(UserPrincipal principal,
+                                  String token,
+                                  Collection<? extends GrantedAuthority> authorities) {
         super(authorities);
         this.principal = principal;
         this.credentials = token;
-        setAuthenticated(false);
-    }
-
-    // Authenticated token created by the provider.
-    private JwtAuthenticationToken(UserPrincipal principal) {
-        super(AuthorityUtils.NO_AUTHORITIES);
-        this.principal = principal;
-        this.credentials = null;
         super.setAuthenticated(true);
     }
 
-    public static JwtAuthenticationToken authenticated(UserPrincipal principal) {
-        return new JwtAuthenticationToken(principal);
-    }
-
     @Override
-    public Object getPrincipal() {
+    public UserPrincipal getPrincipal() {
         return principal;
     }
 
@@ -44,11 +33,8 @@ public class JwtAuthenticationToken extends AbstractAuthenticationToken {
     @Override
     public void setAuthenticated(boolean authenticated) {
         if (authenticated) {
-            throw new IllegalArgumentException(
-                    "Use the authenticated constructor instead"
-            );
+            throw new IllegalArgumentException("Cannot change to authenticated after construction");
         }
-
         super.setAuthenticated(false);
     }
 }
