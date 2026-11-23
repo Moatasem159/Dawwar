@@ -283,6 +283,54 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إرسال'**
   String get send;
+
+  /// No description provided for @errorConnection.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر الاتصال. يرجى التحقق من اتصالك بالإنترنت.'**
+  String get errorConnection;
+
+  /// No description provided for @errorConnectionTimeout.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت مهلة الاتصال. يرجى المحاولة مرة أخرى.'**
+  String get errorConnectionTimeout;
+
+  /// No description provided for @errorSendTimeout.
+  ///
+  /// In ar, this message translates to:
+  /// **'استغرق إرسال الطلب وقتًا طويلًا. يرجى المحاولة مرة أخرى.'**
+  String get errorSendTimeout;
+
+  /// No description provided for @errorReceiveTimeout.
+  ///
+  /// In ar, this message translates to:
+  /// **'استغرق الخادم وقتًا طويلًا للرد. يرجى المحاولة مرة أخرى.'**
+  String get errorReceiveTimeout;
+
+  /// No description provided for @errorBadCertificate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر إنشاء اتصال آمن.'**
+  String get errorBadCertificate;
+
+  /// No description provided for @errorRequestCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء الطلب.'**
+  String get errorRequestCancelled;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدث خطأ ما. يرجى المحاولة مرة أخرى.'**
+  String get errorUnknown;
+
+  /// No description provided for @sessionExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.'**
+  String get sessionExpired;
 }
 
 class _AppLocalizationsDelegate

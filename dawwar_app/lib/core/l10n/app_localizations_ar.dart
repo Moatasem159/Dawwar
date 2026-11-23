@@ -108,4 +108,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get send => 'إرسال';
+
+  @override
+  String get errorConnection =>
+      'تعذر الاتصال. يرجى التحقق من اتصالك بالإنترنت.';
+
+  @override
+  String get errorConnectionTimeout =>
+      'انتهت مهلة الاتصال. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errorSendTimeout =>
+      'استغرق إرسال الطلب وقتًا طويلًا. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errorReceiveTimeout =>
+      'استغرق الخادم وقتًا طويلًا للرد. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errorBadCertificate => 'تعذر إنشاء اتصال آمن.';
+
+  @override
+  String get errorRequestCancelled => 'تم إلغاء الطلب.';
+
+  @override
+  String get errorUnknown => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get sessionExpired =>
+      'انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.';
 }

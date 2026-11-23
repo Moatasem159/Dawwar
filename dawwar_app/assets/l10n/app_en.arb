@@ -48,5 +48,13 @@
   "searchCountryOrCode": "Search country or code…",
   "noResult": "No result",
   "phoneRequired": "Please enter your phone number",
-  "send": "Send"
+  "send": "Send",
+  "errorConnection": "Unable to connect. Please check your internet connection.",
+  "errorConnectionTimeout": "The connection timed out. Please try again.",
+  "errorSendTimeout": "Sending the request took too long. Please try again.",
+  "errorReceiveTimeout": "The server took too long to respond. Please try again.",
+  "errorBadCertificate": "A secure connection could not be established.",
+  "errorRequestCancelled": "The request was cancelled.",
+  "errorUnknown": "Something went wrong. Please try again.",
+  "sessionExpired": "Your session has expired. Please sign in again."
 }

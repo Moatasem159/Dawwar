@@ -108,4 +108,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get send => 'Send';
+
+  @override
+  String get errorConnection =>
+      'Unable to connect. Please check your internet connection.';
+
+  @override
+  String get errorConnectionTimeout =>
+      'The connection timed out. Please try again.';
+
+  @override
+  String get errorSendTimeout =>
+      'Sending the request took too long. Please try again.';
+
+  @override
+  String get errorReceiveTimeout =>
+      'The server took too long to respond. Please try again.';
+
+  @override
+  String get errorBadCertificate =>
+      'A secure connection could not be established.';
+
+  @override
+  String get errorRequestCancelled => 'The request was cancelled.';
+
+  @override
+  String get errorUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get sessionExpired =>
+      'Your session has expired. Please sign in again.';
 }
