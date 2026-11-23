@@ -58,5 +58,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get login => 'Login';
 
   @override
+  String get createAccount => 'Create account';
+
+  @override
   String get joinUs => 'Join us';
+
+  @override
+  String get enterPhoneNumber => 'Enter phone number';
+
+  @override
+  String get phoneNumber => 'Phone number';
+
+  @override
+  String termsAgreement(String terms, String privacyPolicy) {
+    return 'I agree to $terms and $privacyPolicy';
+  }
+
+  @override
+  String get allTerms => 'all terms';
+
+  @override
+  String get thePrivacyPolicy => 'the privacy policy';
+
+  @override
+  String get doNotHaveAccount => 'Don\'t have account?';
+
+  @override
+  String get checkPhoneNumber => 'Check your phone number';
+
+  @override
+  String get enterTheOtpSent => 'Enter the code sent to';
+
+  @override
+  String get resendTheCode => 'Resend the code';
+
+  @override
+  String get wrongCodeTryAgain => 'Wrong code, try again';
+
+  @override
+  String get searchCountryOrCode => 'Search country or code…';
+
+  @override
+  String get noResult => 'No result';
+
+  @override
+  String get phoneRequired => 'Please enter your phone number';
 }

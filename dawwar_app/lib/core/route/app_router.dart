@@ -1,11 +1,12 @@
-import 'package:dawwar_app/features/settings/presentations/screens/on_boarding_screen.dart';
-import 'package:dawwar_app/features/settings/presentations/screens/welcome_screen.dart';
+import 'package:dawwar_app/features/auth/presentation/screens/login_screen.dart';
+import 'package:dawwar_app/features/settings/presentation/screens/on_boarding_screen.dart';
+import 'package:dawwar_app/features/settings/presentation/screens/welcome_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:dawwar_app/features/splash/presentation/screens/splash_screen.dart';
 
 part 'app_router.g.dart';
-
+part 'routes/auth_routes.dart';
 part 'routes/settings_routes.dart';
 
 part 'route_animations/horizontal_slide.dart';

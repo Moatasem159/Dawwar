@@ -8,6 +8,7 @@ part of 'app_router.dart';
 
 List<RouteBase> get $appRoutes => [
   $initialRoute,
+  $loginRoute,
   $onboardingRoute,
   $welcomeRoute,
 ];
@@ -36,6 +37,48 @@ mixin $InitialRoute on GoRouteData {
 
   @override
   void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $loginRoute => GoRouteData.$route(
+  path: '/login:loginStatus',
+  hasOverriddenOnExit: false,
+  factory: $LoginRoute._fromState,
+);
+
+mixin $LoginRoute on GoRouteData {
+  static LoginRoute _fromState(GoRouterState state) => LoginRoute(
+    _$LoginStatusEnumMap._$fromName(state.pathParameters['loginStatus']!)!,
+  );
+
+  LoginRoute get _self => this as LoginRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/login${Uri.encodeComponent(_$LoginStatusEnumMap[_self.loginStatus]!)}',
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+const _$LoginStatusEnumMap = {
+  LoginStatus.oldLogin: 'old-login',
+  LoginStatus.newLogin: 'new-login',
+};
+
+extension<T extends Enum> on Map<T, String> {
+  T? _$fromName(String? value) =>
+      entries.where((element) => element.value == value).firstOrNull?.key;
 }
 
 RouteBase get $onboardingRoute => GoRouteData.$route(

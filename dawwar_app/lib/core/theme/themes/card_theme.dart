@@ -9,7 +9,7 @@ class _CardTheme {
       const CardThemeData(
         elevation: _elevation,
         color: LightColors.cardBackground,
-        shape: RoundedSuperellipseBorder(
+        shape: RoundedRectangleBorder(
           side: .new(color: LightColors.defaultBorder),
           borderRadius: .all(.circular(12)),
         ),
@@ -19,7 +19,7 @@ class _CardTheme {
       const CardThemeData(
         elevation: _elevation,
         color: DarkColors.cardBackground,
-        shape: RoundedSuperellipseBorder(
+        shape: RoundedRectangleBorder(
           side: .new(color: DarkColors.defaultBorder),
           borderRadius: .all(.circular(12)),
         ),

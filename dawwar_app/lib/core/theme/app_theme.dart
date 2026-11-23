@@ -12,7 +12,14 @@ part 'themes/color_scheme.dart';
 part 'themes/button_theme.dart';
 
 part 'themes/icon_theme.dart';
+
+part 'themes/input_decoration_theme.dart';
+
 part 'themes/card_theme.dart';
+
+part 'themes/search_bar_theme.dart';
+part 'themes/bottom_sheet_theme.dart';
+part 'themes/check_box_theme.dart';
 
 final class AppTheme {
   const AppTheme();
@@ -25,6 +32,10 @@ final class AppTheme {
     textTheme: AppTextTheme.textTheme,
     elevatedButtonTheme: _ButtonTheme.light,
     cardTheme: _CardTheme.light,
+    inputDecorationTheme: _InputDecorationTheme.light,
+    searchBarTheme: _SearchBarTheme.light,
+    bottomSheetTheme: _BottomSheetTheme.light,
+    checkboxTheme: _CheckBoxTheme.light,
     extensions: [
       BorderColors(
         normal: LightColors.defaultBorder,
@@ -45,6 +56,10 @@ final class AppTheme {
     textTheme: AppTextTheme.textTheme,
     elevatedButtonTheme: _ButtonTheme.dark,
     cardTheme: _CardTheme.dark,
+    inputDecorationTheme: _InputDecorationTheme.dark,
+    searchBarTheme: _SearchBarTheme.dark,
+    bottomSheetTheme: _BottomSheetTheme.dark,
+    checkboxTheme: _CheckBoxTheme.dark,
     extensions: [
       BorderColors(
         normal: DarkColors.defaultBorder,

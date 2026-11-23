@@ -15,5 +15,29 @@
   "welcomeText": "اكتشف أفضل السيارات الجديدة والمستعملة",
   "joinAsGuest": "ادخل كضيف",
   "login": "تسجيل الدخول",
-  "joinUs": "انضم الينا"
+  "createAccount": "إنشاء حساب",
+  "joinUs": "انضم الينا",
+  "enterPhoneNumber": "ادخل رقم الهاتف",
+  "phoneNumber": "رقم الهاتف",
+  "termsAgreement": "موافق على {terms} و {privacyPolicy}",
+  "@termsAgreement": {
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      },
+      "privacyPolicy": {
+        "type": "String"
+      }
+    }
+  },
+  "allTerms": "جميع الشروط",
+  "thePrivacyPolicy": "سياسة الخصوصية",
+  "doNotHaveAccount": "ليس لديك حساب؟",
+  "checkPhoneNumber": "تحقق من رقم الهاتف",
+  "enterTheOtpSent": "ادخل رمز التحقق المرسل الى",
+  "resendTheCode": "إعادة ارسال الرمز",
+  "wrongCodeTryAgain": "الكود غير صحيح، حاول مرة تانية",
+  "searchCountryOrCode": "ابحث عن الدولة او كود الدولة...",
+  "noResult": "لا توجد نتائج",
+  "phoneRequired": "يرجى إدخال رقم الهاتف"
 }

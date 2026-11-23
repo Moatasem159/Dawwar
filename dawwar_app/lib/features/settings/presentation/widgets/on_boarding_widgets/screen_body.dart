@@ -1,8 +1,8 @@
 import 'package:dawwar_app/core/theme/sizes/spacing.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:dawwar_app/features/settings/presentations/widgets/on_boarding_widgets/pages/next_button.dart';
-import 'package:dawwar_app/features/settings/presentations/widgets/on_boarding_widgets/pages/skip_button.dart';
-import 'package:dawwar_app/features/settings/presentations/widgets/on_boarding_widgets/pages/page_view_widgets/page_view_builder.dart';
+import 'package:dawwar_app/features/settings/presentation/widgets/on_boarding_widgets/pages/next_button.dart';
+import 'package:dawwar_app/features/settings/presentation/widgets/on_boarding_widgets/pages/skip_button.dart';
+import 'package:dawwar_app/features/settings/presentation/widgets/on_boarding_widgets/pages/page_view_widgets/page_view_builder.dart';
 
 class OnBoardingScreenBody extends StatefulWidget {
   const OnBoardingScreenBody({super.key});
@@ -50,9 +50,12 @@ class _OnBoardingScreenBodyState extends State<OnBoardingScreenBody> {
               ],
             ),
           ),
-          NextButton(
-            currentPage: _currentPage,
-            pageController: _pageController,
+          Padding(
+            padding: const .symmetric(horizontal: AppSpacing.s22),
+            child: NextButton(
+              currentPage: _currentPage,
+              pageController: _pageController,
+            ),
           ),
         ],
       ),

@@ -15,9 +15,9 @@ class CustomCard extends StatelessWidget {
       child: SizedBox(
         width: .infinity,
         child: Card(
-          child: Padding(
-            padding: const .symmetric(vertical: AppSpacing.s16),
-            child: Center(
+          child: Center(
+            child: Padding(
+              padding: const .symmetric(vertical: AppSpacing.s16),
               child: Text(
                 title,
                 style: context.s10.medium.withColor(context.textColors.primary),

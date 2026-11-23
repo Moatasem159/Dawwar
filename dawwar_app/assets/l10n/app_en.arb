@@ -15,5 +15,30 @@
   "welcomeText": "Discover the best new and used cars",
   "joinAsGuest": "Enter as a guest",
   "login": "Login",
-  "joinUs": "Join us"
+  "createAccount": "Create account",
+  "joinUs": "Join us",
+  "enterPhoneNumber": "Enter phone number",
+  "phoneNumber": "Phone number",
+  "termsAgreement": "I agree to {terms} and {privacyPolicy}",
+  "@termsAgreement": {
+    "description": "Terms and privacy policy agreement text",
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      },
+      "privacyPolicy": {
+        "type": "String"
+      }
+    }
+  },
+  "allTerms": "all terms",
+  "thePrivacyPolicy": "the privacy policy",
+  "doNotHaveAccount": "Don't have account?",
+  "checkPhoneNumber": "Check your phone number",
+  "enterTheOtpSent": "Enter the code sent to",
+  "resendTheCode": "Resend the code",
+  "wrongCodeTryAgain": "Wrong code, try again",
+  "searchCountryOrCode": "Search country or code…",
+  "noResult": "No result",
+  "phoneRequired": "Please enter your phone number"
 }

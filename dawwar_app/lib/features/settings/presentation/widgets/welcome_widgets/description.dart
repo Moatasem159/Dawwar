@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:dawwar_app/core/l10n/localizations_extension.dart';
 import 'package:dawwar_app/core/theme/sizes/spacing.dart';
 import 'package:dawwar_app/core/theme/themes_extension.dart';
-import 'package:dawwar_app/features/settings/presentations/widgets/welcome_widgets/app_logo.dart';
+import 'package:dawwar_app/core/widgets/app_logo.dart';
 
 class Description extends StatelessWidget {
   const new({super.key});
@@ -12,9 +12,12 @@ class Description extends StatelessWidget {
     return Column(
       spacing: AppSpacing.s30,
       children: [
-        const Padding(
-          padding: .symmetric(horizontal: AppSpacing.s30),
-          child: AppLogo(),
+        const Hero(
+          tag: "AppLogo",
+          child: Padding(
+            padding: .symmetric(horizontal: AppSpacing.s30),
+            child: AppLogo(),
+          ),
         ),
         Column(
           spacing: AppSpacing.s8,
@@ -25,9 +28,7 @@ class Description extends StatelessWidget {
             ),
             Text(
               context.l10n.welcomeText,
-              style: context.s16.regular.withColor(
-                context.textColors.primary,
-              ),
+              style: context.s16.regular.withColor(context.textColors.primary),
             ),
           ],
         ),

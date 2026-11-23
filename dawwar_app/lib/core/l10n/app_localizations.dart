@@ -188,11 +188,95 @@ abstract class AppLocalizations {
   /// **'تسجيل الدخول'**
   String get login;
 
+  /// No description provided for @createAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء حساب'**
+  String get createAccount;
+
   /// No description provided for @joinUs.
   ///
   /// In ar, this message translates to:
   /// **'انضم الينا'**
   String get joinUs;
+
+  /// No description provided for @enterPhoneNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'ادخل رقم الهاتف'**
+  String get enterPhoneNumber;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف'**
+  String get phoneNumber;
+
+  /// No description provided for @termsAgreement.
+  ///
+  /// In ar, this message translates to:
+  /// **'موافق على {terms} و {privacyPolicy}'**
+  String termsAgreement(String terms, String privacyPolicy);
+
+  /// No description provided for @allTerms.
+  ///
+  /// In ar, this message translates to:
+  /// **'جميع الشروط'**
+  String get allTerms;
+
+  /// No description provided for @thePrivacyPolicy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة الخصوصية'**
+  String get thePrivacyPolicy;
+
+  /// No description provided for @doNotHaveAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس لديك حساب؟'**
+  String get doNotHaveAccount;
+
+  /// No description provided for @checkPhoneNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحقق من رقم الهاتف'**
+  String get checkPhoneNumber;
+
+  /// No description provided for @enterTheOtpSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'ادخل رمز التحقق المرسل الى'**
+  String get enterTheOtpSent;
+
+  /// No description provided for @resendTheCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة ارسال الرمز'**
+  String get resendTheCode;
+
+  /// No description provided for @wrongCodeTryAgain.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكود غير صحيح، حاول مرة تانية'**
+  String get wrongCodeTryAgain;
+
+  /// No description provided for @searchCountryOrCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن الدولة او كود الدولة...'**
+  String get searchCountryOrCode;
+
+  /// No description provided for @noResult.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نتائج'**
+  String get noResult;
+
+  /// No description provided for @phoneRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى إدخال رقم الهاتف'**
+  String get phoneRequired;
 }
 
 class _AppLocalizationsDelegate

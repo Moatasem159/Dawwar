@@ -58,5 +58,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String get login => 'تسجيل الدخول';
 
   @override
+  String get createAccount => 'إنشاء حساب';
+
+  @override
   String get joinUs => 'انضم الينا';
+
+  @override
+  String get enterPhoneNumber => 'ادخل رقم الهاتف';
+
+  @override
+  String get phoneNumber => 'رقم الهاتف';
+
+  @override
+  String termsAgreement(String terms, String privacyPolicy) {
+    return 'موافق على $terms و $privacyPolicy';
+  }
+
+  @override
+  String get allTerms => 'جميع الشروط';
+
+  @override
+  String get thePrivacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get doNotHaveAccount => 'ليس لديك حساب؟';
+
+  @override
+  String get checkPhoneNumber => 'تحقق من رقم الهاتف';
+
+  @override
+  String get enterTheOtpSent => 'ادخل رمز التحقق المرسل الى';
+
+  @override
+  String get resendTheCode => 'إعادة ارسال الرمز';
+
+  @override
+  String get wrongCodeTryAgain => 'الكود غير صحيح، حاول مرة تانية';
+
+  @override
+  String get searchCountryOrCode => 'ابحث عن الدولة او كود الدولة...';
+
+  @override
+  String get noResult => 'لا توجد نتائج';
+
+  @override
+  String get phoneRequired => 'يرجى إدخال رقم الهاتف';
 }
