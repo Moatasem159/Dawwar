@@ -4,6 +4,7 @@ import 'package:dawwar_app/core/theme/sizes/spacing.dart';
 import 'package:dawwar_app/core/utils/input_validation.dart';
 import 'package:dawwar_app/core/widgets/custom_button.dart';
 import 'package:dawwar_app/core/widgets/custom_text_form_field.dart';
+import 'package:dawwar_app/features/auth/domain/entity/otp_screen_params.dart';
 import 'package:dawwar_app/features/auth/presentation/widgets/login_screen_widgets/country_code_picker.dart';
 import 'package:dawwar_app/features/auth/presentation/widgets/login_screen_widgets/join_us_button.dart';
 import 'package:dawwar_app/features/auth/presentation/widgets/login_screen_widgets/terms_and_privacy_button.dart';
@@ -81,15 +82,20 @@ class _LoginFormState extends State<LoginForm> {
                   if (widget.loginStatus == LoginStatus.newLogin)
                     TermsAndPrivacyButton(onCheck: (isChecked) {}),
                   CustomButton(
-                    onTap: () {},
+                    onTap: () => OtpRoute(
+                      OtpScreenParams(
+                        dialCode: _countryCode.code,
+                        phoneNumber: _phoneNumberController.text,
+                      ),
+                    ).push(context),
                     title: switch (widget.loginStatus) {
                       LoginStatus.oldLogin => context.l10n.login,
                       LoginStatus.newLogin => context.l10n.createAccount,
                     },
                   ),
                   if (widget.loginStatus == LoginStatus.oldLogin)
-                  const JoinUsButton(),
-                  SizedBox.shrink()
+                    const JoinUsButton(),
+                  const SizedBox.shrink(),
                 ],
               ),
             ],

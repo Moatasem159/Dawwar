@@ -34,10 +34,18 @@
   "thePrivacyPolicy": "سياسة الخصوصية",
   "doNotHaveAccount": "ليس لديك حساب؟",
   "checkPhoneNumber": "تحقق من رقم الهاتف",
-  "enterTheOtpSent": "ادخل رمز التحقق المرسل الى",
+  "enterTheOtpSent": "ادخل رمز التحقق المرسل الى {phoneNumber}",
+  "@enterTheOtpSent": {
+    "placeholders": {
+      "phoneNumber": {
+        "type": "String"
+      }
+    }
+  },
   "resendTheCode": "إعادة ارسال الرمز",
   "wrongCodeTryAgain": "الكود غير صحيح، حاول مرة تانية",
   "searchCountryOrCode": "ابحث عن الدولة او كود الدولة...",
   "noResult": "لا توجد نتائج",
-  "phoneRequired": "يرجى إدخال رقم الهاتف"
+  "phoneRequired": "يرجى إدخال رقم الهاتف",
+  "send": "إرسال"
 }

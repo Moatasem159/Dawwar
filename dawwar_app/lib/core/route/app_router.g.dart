@@ -9,6 +9,7 @@ part of 'app_router.dart';
 List<RouteBase> get $appRoutes => [
   $initialRoute,
   $loginRoute,
+  $otpRoute,
   $onboardingRoute,
   $welcomeRoute,
 ];
@@ -79,6 +80,37 @@ const _$LoginStatusEnumMap = {
 extension<T extends Enum> on Map<T, String> {
   T? _$fromName(String? value) =>
       entries.where((element) => element.value == value).firstOrNull?.key;
+}
+
+RouteBase get $otpRoute => GoRouteData.$route(
+  path: '/otp',
+  hasOverriddenOnExit: false,
+  factory: $OtpRoute._fromState,
+);
+
+mixin $OtpRoute on GoRouteData {
+  static OtpRoute _fromState(GoRouterState state) =>
+      OtpRoute(state.extra as OtpScreenParams);
+
+  OtpRoute get _self => this as OtpRoute;
+
+  @override
+  String get location => GoRouteData.$location('/otp');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
 }
 
 RouteBase get $onboardingRoute => GoRouteData.$route(

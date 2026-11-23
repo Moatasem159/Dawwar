@@ -31,16 +31,18 @@ class BorderColors extends ThemeExtension<BorderColors> {
 }
 
 class TextColors extends ThemeExtension<TextColors> {
-  TextColors({required this.primary, required this.secondary});
+
 
   final Color primary;
   final Color secondary;
-
+  final Color error;
+  TextColors({required this.primary, required this.secondary, required this.error});
   @override
-  ThemeExtension<TextColors> copyWith({Color? primary, Color? secondary}) {
+  ThemeExtension<TextColors> copyWith({Color? primary, Color? secondary,Color ?error}) {
     return TextColors(
       primary: primary ?? this.primary,
       secondary: secondary ?? this.secondary,
+      error:error??this.error
     );
   }
 
@@ -56,6 +58,7 @@ class TextColors extends ThemeExtension<TextColors> {
     return TextColors(
       primary: Color.lerp(primary, other.primary, t)!,
       secondary: Color.lerp(secondary, other.secondary, t)!,
+      error: Color.lerp(error, other.error, t)!,
     );
   }
 }

@@ -87,7 +87,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkPhoneNumber => 'Check your phone number';
 
   @override
-  String get enterTheOtpSent => 'Enter the code sent to';
+  String enterTheOtpSent(String phoneNumber) {
+    return 'Enter the code sent to $phoneNumber';
+  }
 
   @override
   String get resendTheCode => 'Resend the code';
@@ -103,4 +105,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneRequired => 'Please enter your phone number';
+
+  @override
+  String get send => 'Send';
 }

@@ -14,7 +14,7 @@ abstract class LightColors {
   static const Color outline = Color(0xffE5C66A);
   static const Color success = Color(0xff0F8A43);
   static const Color info = Color(0xff1F6FD6);
-  static const Color danger = Color(0xffC73A22);
+  static const Color error = Color(0xffC73A22);
   static const Color textPrimary = Color(0xff16161A);
   static const Color textSecondary = Color(0xff4A4A52);
   static const Color textMuted = Color(0xff8A8A92);

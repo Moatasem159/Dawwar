@@ -13,10 +13,10 @@ class _InputDecorationTheme {
     color: LightColors.defaultBorder,
   );
   static const BorderSide _lightErrorBorderSide = BorderSide(
-    color: LightColors.danger,
+    color: LightColors.error,
   );
   static const BorderSide _darkErrorBorderSide = BorderSide(
-    color: DarkColors.danger,
+    color: DarkColors.error,
   );
 
   static const InputBorder _lightBorder = OutlineInputBorder(

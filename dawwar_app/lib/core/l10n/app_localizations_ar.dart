@@ -87,7 +87,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get checkPhoneNumber => 'تحقق من رقم الهاتف';
 
   @override
-  String get enterTheOtpSent => 'ادخل رمز التحقق المرسل الى';
+  String enterTheOtpSent(String phoneNumber) {
+    return 'ادخل رمز التحقق المرسل الى $phoneNumber';
+  }
 
   @override
   String get resendTheCode => 'إعادة ارسال الرمز';
@@ -103,4 +105,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get phoneRequired => 'يرجى إدخال رقم الهاتف';
+
+  @override
+  String get send => 'إرسال';
 }

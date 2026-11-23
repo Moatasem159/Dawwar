@@ -35,10 +35,18 @@
   "thePrivacyPolicy": "the privacy policy",
   "doNotHaveAccount": "Don't have account?",
   "checkPhoneNumber": "Check your phone number",
-  "enterTheOtpSent": "Enter the code sent to",
+  "enterTheOtpSent": "Enter the code sent to {phoneNumber}",
+  "@enterTheOtpSent": {
+    "placeholders": {
+      "phoneNumber": {
+        "type": "String"
+      }
+    }
+  },
   "resendTheCode": "Resend the code",
   "wrongCodeTryAgain": "Wrong code, try again",
   "searchCountryOrCode": "Search country or code…",
   "noResult": "No result",
-  "phoneRequired": "Please enter your phone number"
+  "phoneRequired": "Please enter your phone number",
+  "send": "Send"
 }

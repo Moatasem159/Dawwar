@@ -1,8 +1,8 @@
-
+import 'package:dawwar_app/core/l10n/localizations_extension.dart';
 import 'package:dawwar_app/core/route/app_router.dart';
 import 'package:dawwar_app/core/theme/sizes/spacing.dart';
 import 'package:dawwar_app/features/auth/presentation/widgets/login_screen_widgets/login_form.dart';
-import 'package:dawwar_app/features/auth/presentation/widgets/login_screen_widgets/page_title.dart';
+import 'package:dawwar_app/features/auth/presentation/widgets/page_title.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LoginScreenBody extends StatelessWidget {
@@ -17,7 +17,12 @@ class LoginScreenBody extends StatelessWidget {
         spacing: AppSpacing.s22,
         crossAxisAlignment: .start,
         children: [
-          PageTitle(loginStatus: loginStatus),
+          PageTitle(
+            title: switch (loginStatus) {
+              LoginStatus.oldLogin => context.l10n.login,
+              LoginStatus.newLogin => context.l10n.createAccount,
+            },
+          ),
           LoginForm(loginStatus: loginStatus),
         ],
       ),

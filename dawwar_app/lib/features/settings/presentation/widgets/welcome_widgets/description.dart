@@ -12,12 +12,9 @@ class Description extends StatelessWidget {
     return Column(
       spacing: AppSpacing.s30,
       children: [
-        const Hero(
-          tag: "AppLogo",
-          child: Padding(
-            padding: .symmetric(horizontal: AppSpacing.s30),
-            child: AppLogo(),
-          ),
+        const Padding(
+          padding: .symmetric(horizontal: AppSpacing.s30),
+          child: AppLogo(),
         ),
         Column(
           spacing: AppSpacing.s8,

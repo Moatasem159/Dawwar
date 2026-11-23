@@ -13,7 +13,7 @@ class _ColorScheme {
     onSurface: LightColors.textPrimary,
     surfaceContainer: LightColors.cardBackground,
     outline: LightColors.outline,
-    error: LightColors.danger,
+    error: LightColors.error,
   );
 
   static ColorScheme get dark => ColorScheme.fromSeed(
@@ -26,6 +26,6 @@ class _ColorScheme {
     onSurface: DarkColors.textPrimary,
     surfaceContainer: DarkColors.cardBackground,
     outline: DarkColors.outline,
-    error: DarkColors.danger,
+    error: DarkColors.error,
   );
 }

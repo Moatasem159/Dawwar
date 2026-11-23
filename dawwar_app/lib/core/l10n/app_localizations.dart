@@ -245,8 +245,8 @@ abstract class AppLocalizations {
   /// No description provided for @enterTheOtpSent.
   ///
   /// In ar, this message translates to:
-  /// **'ادخل رمز التحقق المرسل الى'**
-  String get enterTheOtpSent;
+  /// **'ادخل رمز التحقق المرسل الى {phoneNumber}'**
+  String enterTheOtpSent(String phoneNumber);
 
   /// No description provided for @resendTheCode.
   ///
@@ -277,6 +277,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'يرجى إدخال رقم الهاتف'**
   String get phoneRequired;
+
+  /// No description provided for @send.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get send;
 }
 
 class _AppLocalizationsDelegate

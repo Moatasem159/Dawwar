@@ -13,6 +13,8 @@ dependencies:
   intl: ^0.20.3
   # Pin code input (OTP) text field
   pinput: ^7.0.0
+  # Simplifies value equality for domain/data classes without boilerplate.
+  equatable: ^3.0.0
   # A declarative router for Flutter based on Navigation 2.
   go_router: ^18.1.4
   # The Flutter code generator for your assets, fonts, colors.
