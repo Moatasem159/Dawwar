@@ -9,31 +9,69 @@ dependencies:
     sdk: flutter
   flutter:
     sdk: flutter
+  # A powerful HTTP networking package.
+  dio: ^5.11.1
   # Javascript Object Signing and Encryption
   intl: ^0.20.3
+  # Simple direct Service Locator that allows to decouple the interface from a concrete implementation.
+  get_it: ^9.3.0
+  # Explicitly reads environment variables into a dart file from a .env file.
+  envied: ^1.3.10
+  # RxDart is an implementation of the popular ReactiveX api.
+  rxdart: ^0.28.0
   # Pin code input (OTP) text field
   pinput: ^7.0.0
+  # Retrofit.dart is an dio client generator.
+  retrofit: ^4.10.0
+  # Injectable is a convenient code generator for get_it.
+  injectable: ^3.0.0
   # Simplifies value equality for domain/data classes without boilerplate.
   equatable: ^3.0.0
   # A declarative router for Flutter based on Navigation 2.
   go_router: ^18.1.4
-  # The Flutter code generator for your assets, fonts, colors.
-  flutter_gen: ^5.15.0
   # The official Flutter Material UI Library.
   material_ui: ^1.11.1
+  # The Flutter code generator for your assets, fonts, colors.
+  flutter_gen: ^5.15.0
   # The official Flutter Cupertino Design Library.
   cupertino_ui: ^1.1.7
+  # Flutter widgets that make it easy to implement the Bloc.
+  flutter_bloc: ^9.1.1
+  # An extension to the bloc library which automatically persists and restores bloc states.
+  hydrated_bloc: ^11.0.0
+  # Flutter plugin for getting commonly used locations on host platform file systems.
+  path_provider: ^2.1.6
+  # Converts already built widgets into skeleton loaders with no extra effort.
+  skeletonizer: ^3.0.0
   # Dots indicator to show progression of a PageView.
   dots_indicator: ^5.0.0
   # Add beautiful animated effects & builders in Flutter.
   flutter_animate: ^4.5.2
+  # Classes and helper functions that support JSON code generation.
+  json_annotation: ^4.12.0
+  # Pretty Dio logger is a Dio interceptor that logs network calls.
+  pretty_dio_logger: ^1.4.0
+  # Flutter plugin for reading and writing simple key-value pairs
+  shared_preferences: ^2.5.6
+  # Stores data in the iOS Keychain / Android Keystore.
+  flutter_secure_storage: ^11.2.0
 dev_dependencies:
+  # Official lint rules for development when using the bloc state management library.
+  bloc_lint: ^0.4.3
   #A build system for Dart code generation and modular compilation.
-  build_runner: ^2.16.2
-  # A builder that supports generated strongly-typed route helpers for package:go_router.
-  go_router_builder: ^4.5.3
+  build_runner: ^2.16.1
   # Recommended lints for Flutter apps.
   flutter_lints: ^6.0.0
+  # Generator for the Envied package.
+  envied_generator: ^1.3.10
+  # Automatically generate code for converting to and from JSON by annotating Dart classes.
+  json_serializable: ^6.15.2
+  # A builder that supports generated strongly-typed route helpers for package:go_router.
+  go_router_builder: ^4.5.3
+  # retrofit generator is a dio client generator
+  retrofit_generator: ^10.3.3
+  # Injectable_generator is a convenient code generator for Injectable.
+  injectable_generator: ^3.1.3
   # The Flutter code generator for your assets, fonts, colors.
   flutter_gen_runner: ^5.15.0
   # Customize Flutter's default white native splash screen.
@@ -64,8 +102,6 @@ flutter:
           weight: 600
         - asset: assets/fonts/ibm/IBMPlexSansArabic-Bold.ttf
           weight: 700
-
-
 flutter_gen:
   output: lib/core/gen/
   line_length: 80

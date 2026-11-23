@@ -1,4 +1,5 @@
 import 'package:dawwar_app/app.dart';
+import 'package:dawwar_app/core/di/dependency_injection.dart';
 import 'package:dawwar_app/core/l10n/app_localizations_setup.dart';
 import 'package:dawwar_app/core/route/app_router.dart';
 import 'package:dawwar_app/core/theme/app_theme.dart';
@@ -11,6 +12,7 @@ void main() async{
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
+  await setupConfiguration();
   runApp(
     Dawwar(
       router: AppRouter(),
