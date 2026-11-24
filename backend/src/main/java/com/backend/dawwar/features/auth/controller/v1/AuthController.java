@@ -83,7 +83,7 @@ public class AuthController {
         return ResponseEntity.ok(authService.verifyOtp(request));
     }
 
-    @PostMapping(value = "/token/refresh", version = "1", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping(value = "/refresh", version = "1", consumes = MediaType.APPLICATION_JSON_VALUE)
     @Operation(
             summary = "Ask for new access token",
             description = "Invalidate the old refresh token and generate access token and refresh token"
