@@ -1,4 +1,5 @@
 package com.backend.dawwar.features.auth.service.token;
+
 import com.backend.dawwar.core.security.jwt.JwtService;
 import com.backend.dawwar.features.auth.dto.response.TokenResponseDto;
 import com.backend.dawwar.features.auth.entity.RefreshToken;
@@ -9,6 +10,7 @@ import com.backend.dawwar.features.user.repository.DawwarUserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -36,7 +38,11 @@ public class RefreshTokenServiceImpl implements IRefreshTokenService {
         String refreshToken = generateRefreshToken();
         String accessToken = jwtService.generateAccessToken(userId);
         saveRefreshToken(refreshToken, userId.getId(), familyId);
-        return new TokenResponseDto(refreshToken,accessToken);
+        return new TokenResponseDto(
+                accessToken,
+                tokenProperties.accessTokenExpiry().toSeconds(),
+                refreshToken,
+                tokenProperties.refreshTokenExpiry().toSeconds());
     }
 
     // Rotate the refresh token and issue a new access token.
@@ -53,7 +59,7 @@ public class RefreshTokenServiceImpl implements IRefreshTokenService {
         if (current.isExpired(now)) {
             throw new InvalidRefreshTokenException("refresh-token.invalid");
         }
-        DawwarUser user =dawwarUserRepository.findById(current.getUserId()).orElseThrow();
+        DawwarUser user = dawwarUserRepository.findById(current.getUserId()).orElseThrow();
         current.setRevokedAt(now);
         return generateAuthTokens(user, current.getFamilyId());
     }
