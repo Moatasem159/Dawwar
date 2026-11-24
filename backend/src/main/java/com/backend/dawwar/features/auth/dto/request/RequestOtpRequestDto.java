@@ -4,7 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 
-public record SendOtpRequestDto(
+public record RequestOtpRequestDto(
 
         @Schema(
                 description = "2-letter CLDR/ISO 3166-1 region code",

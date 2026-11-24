@@ -3,7 +3,7 @@ package com.backend.dawwar.features.auth.service.impl;
 import com.backend.dawwar.core.l10n.MessageService;
 import com.backend.dawwar.core.util.AppConstants;
 import com.backend.dawwar.features.auth.dto.request.RefreshTokenRequestDto;
-import com.backend.dawwar.features.auth.dto.request.SendOtpRequestDto;
+import com.backend.dawwar.features.auth.dto.request.RequestOtpRequestDto;
 import com.backend.dawwar.features.auth.dto.request.VerifyOtpRequestDto;
 import com.backend.dawwar.features.auth.dto.response.TokenResponseDto;
 import com.backend.dawwar.features.auth.dto.response.SendOtpResponseDto;
@@ -31,13 +31,13 @@ public class AuthServiceImpl implements IAuthService {
 
     private final IOtpService otpService;
     private final DawwarUserRepository userRepository;
-    private  final RoleRepository roleRepository;
+    private final RoleRepository roleRepository;
     private final IRefreshTokenService refreshTokenService;
     private final PhoneNumberService phoneNumberService;
     private final MessageService messageService;
 
     @Override
-    public SendOtpResponseDto login(SendOtpRequestDto request) {
+    public SendOtpResponseDto login(RequestOtpRequestDto request) {
         ParsedPhoneNumber phone = phoneNumberService.parse(request.countryCode(), request.phoneNumber());
         long expiresInSeconds = otpService.sendOtp(phone.nationalNumber(), phone.regionCode(), phone.e164());
         return new SendOtpResponseDto(messageService.get("otp.sent"), expiresInSeconds);
@@ -53,15 +53,11 @@ public class AuthServiceImpl implements IAuthService {
         DawwarUser user = existing.orElseGet(() -> createUser(request));
         TokenResponseDto tokens = refreshTokenService
                 .generateAuthTokens(user, UUID.randomUUID().toString());
+        UserDto useDto = new UserDto(user.getPhoneNumber(), Optional.ofNullable(user.getDisplayName()));
         return new VerifyOtpResponseDto(
                 isNewUser,
-                tokens.refreshToken(),
-                tokens.accessToken(),
-                new UserDto(
-                        user.getPhoneNumber(),
-                        user.getCountryCode(),
-                        Optional.ofNullable(user.getDisplayName()),
-                        Optional.ofNullable(user.getEmail()))
+                tokens,
+                useDto
         );
     }
 

@@ -3,7 +3,7 @@ package com.backend.dawwar.features.auth.controller.v1;
 
 import com.backend.dawwar.core.exception.ApiError;
 import com.backend.dawwar.features.auth.dto.request.RefreshTokenRequestDto;
-import com.backend.dawwar.features.auth.dto.request.SendOtpRequestDto;
+import com.backend.dawwar.features.auth.dto.request.RequestOtpRequestDto;
 import com.backend.dawwar.features.auth.dto.request.VerifyOtpRequestDto;
 import com.backend.dawwar.features.auth.dto.response.TokenResponseDto;
 import com.backend.dawwar.features.auth.dto.response.SendOtpResponseDto;
@@ -56,7 +56,7 @@ public class AuthController {
                             schema = @Schema(implementation = ApiError.class)))
     })
     public ResponseEntity<SendOtpResponseDto> login(
-            @Valid @RequestBody SendOtpRequestDto request
+            @Valid @RequestBody RequestOtpRequestDto request
     ) {
         return ResponseEntity.ok(authService.login(request));
     }
