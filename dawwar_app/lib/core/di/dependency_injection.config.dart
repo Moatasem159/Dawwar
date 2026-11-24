@@ -16,11 +16,15 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
+import '../../features/auth/data/sources/local/auth_local_data_source.dart'
+    as _i625;
 import '../../features/auth/data/sources/remote/auth_remote_data_source.dart'
     as _i865;
+import '../../features/auth/domain/repository/auth_repository.dart' as _i961;
 import '../../features/settings/cubits/settings_cubit.dart' as _i993;
 import '../api/dio_factory.dart' as _i1008;
 import '../api/interceptors/accept_language_interceptor.dart' as _i41;
+import '../auth/auth_session.dart' as _i286;
 import '../storage/shared_preferences_factory.dart' as _i320;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -40,11 +44,17 @@ extension GetItInjectableX on _i174.GetIt {
       () => sharedPreferencesFactory.secureStorageInstance,
     );
     gh.lazySingleton<_i993.SettingsCubit>(() => _i993.SettingsCubit());
+    gh.lazySingleton<_i625.AuthLocalDataSource>(
+      () => _i625.AuthLocalDataSource(gh<_i558.FlutterSecureStorage>()),
+    );
     gh.factory<_i320.SharedPreferencesService>(
       () => _i320.SharedPreferencesService(
         gh<_i460.SharedPreferences>(),
         gh<_i558.FlutterSecureStorage>(),
       ),
+    );
+    gh.lazySingleton<_i286.AuthSession>(
+      () => _i286.AuthSession(gh<_i625.AuthLocalDataSource>()),
     );
     gh.lazySingleton<_i41.AcceptLanguageInterceptor>(
       () => _i41.AcceptLanguageInterceptor(gh<_i993.SettingsCubit>()),
@@ -54,6 +64,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i865.AuthRemoteDataSource>(
       () => _i865.AuthRemoteDataSource(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i961.AuthRepository>(
+      () => _i961.AuthRepository(
+        gh<_i865.AuthRemoteDataSource>(),
+        gh<_i286.AuthSession>(),
+      ),
     );
     return this;
   }

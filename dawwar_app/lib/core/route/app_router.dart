@@ -1,3 +1,4 @@
+import 'package:dawwar_app/core/auth/auth_session.dart';
 import 'package:dawwar_app/features/auth/domain/entity/otp_screen_params.dart';
 import 'package:dawwar_app/features/auth/presentation/screens/login_screen.dart';
 import 'package:dawwar_app/features/auth/presentation/screens/otp_screen.dart';
@@ -24,12 +25,17 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>(
 );
 
 class AppRouter {
+  final AuthSession _session;
+
+  new(this._session);
   late final GoRouter router = GoRouter(
     initialLocation: "/",
     debugLogDiagnostics: true,
     routes: $appRoutes,
     navigatorKey: navigatorKey,
+    refreshListenable: _session,
   );
+
 }
 
 @TypedGoRoute<InitialRoute>(path: '/')

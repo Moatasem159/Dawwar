@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-class RequestOtpRequestBody extends Equatable {
+class RequestOtpRequest extends Equatable {
   final String countryCode;
   final String phoneNumber;
 

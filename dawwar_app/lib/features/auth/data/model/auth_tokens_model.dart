@@ -3,9 +3,9 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'auth_tokens_model.g.dart';
 
-@JsonSerializable(createToJson: false)
+@JsonSerializable()
 @IsoDurationToExpiryConverter()
-class AuthTokensModel extends AuthTokens{
+class AuthTokensModel extends AuthTokens {
   const new({
     required super.accessToken,
     required super.refreshToken,
@@ -16,13 +16,9 @@ class AuthTokensModel extends AuthTokens{
   factory AuthTokensModel.fromJson(Map<String, dynamic> json) =>
       _$AuthTokensModelFromJson(json);
 
-  AuthTokens toAuthTokens() => AuthTokens.fromLifetimes(
-    accessToken: accessToken,
-    refreshToken: refreshToken,
-    accessTokenExpiresIn: accessTokenExpiresIn,
-    refreshTokenExpiresIn: refreshTokenExpiresIn,
-  );
+  Map<String, dynamic> toJson() => _$AuthTokensModelToJson(this);
 }
+
 class IsoDurationToExpiryConverter implements JsonConverter<DateTime, String> {
   const IsoDurationToExpiryConverter();
 

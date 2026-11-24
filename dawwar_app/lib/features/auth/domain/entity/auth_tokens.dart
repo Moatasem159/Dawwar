@@ -12,17 +12,6 @@ class AuthTokens extends Equatable {
     required this.accessTokenExpiresIn,
     required this.refreshTokenExpiresIn,
   });
-  factory AuthTokens.fromLifetimes({
-    required String accessToken,
-    required String refreshToken,
-    required DateTime accessTokenExpiresIn,
-    required DateTime refreshTokenExpiresIn,
-  }) => AuthTokens(
-      accessToken: accessToken,
-      refreshToken: refreshToken,
-      accessTokenExpiresIn: accessTokenExpiresIn,
-      refreshTokenExpiresIn: refreshTokenExpiresIn,
-    );
   bool get isRefreshTokenExpired =>
       !DateTime.now().isBefore(refreshTokenExpiresIn);
 

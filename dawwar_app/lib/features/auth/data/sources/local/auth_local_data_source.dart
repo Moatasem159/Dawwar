@@ -1,3 +1,47 @@
-abstract class AuthLocalDataSource {}
+import 'dart:convert';
 
-class AuthLocalDataSourceImp implements AuthLocalDataSource  {}
+import 'package:dawwar_app/features/auth/data/model/auth_tokens_model.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:injectable/injectable.dart';
+
+@lazySingleton
+abstract interface class AuthLocalDataSource {
+  @factoryMethod
+  const factory AuthLocalDataSource(FlutterSecureStorage storage) =
+      AuthLocalDataSourceImpl;
+
+  Future<AuthTokensModel?> read();
+
+  Future<void> write(AuthTokensModel tokens);
+
+  Future<void> clear();
+}
+
+class AuthLocalDataSourceImpl implements AuthLocalDataSource {
+  final FlutterSecureStorage _storage;
+
+  static const String _key = 'auth_tokens';
+
+  const AuthLocalDataSourceImpl(this._storage);
+
+  @override
+  Future<AuthTokensModel?> read() async {
+    try {
+      final String? raw = await _storage.read(key: _key);
+      if (raw == null) return null;
+      return AuthTokensModel.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (error) {
+      debugPrint('Could not read auth tokens: $error');
+      await clear();
+      return null;
+    }
+  }
+
+  @override
+  Future<void> write(AuthTokensModel tokens) =>
+      _storage.write(key: _key, value: jsonEncode(tokens.toJson()));
+
+  @override
+  Future<void> clear() => _storage.delete(key: _key);
+}

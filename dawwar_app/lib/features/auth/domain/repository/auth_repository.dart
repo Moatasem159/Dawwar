@@ -1,1 +1,29 @@
-abstract class AuthRepository {}
+import 'package:dawwar_app/core/api/api_result.dart';
+import 'package:dawwar_app/core/auth/auth_session.dart';
+import 'package:dawwar_app/features/auth/data/sources/remote/auth_remote_data_source.dart';
+import 'package:dawwar_app/features/auth/data/repository/auth_repository_impl.dart';
+import 'package:dawwar_app/features/auth/domain/entity/auth_response.dart';
+import 'package:dawwar_app/features/auth/domain/entity/request_otp_request.dart';
+import 'package:dawwar_app/features/auth/domain/entity/request_otp_response.dart';
+import 'package:dawwar_app/features/auth/domain/entity/verify_otp_request.dart';
+import 'package:injectable/injectable.dart';
+
+@lazySingleton
+abstract interface class AuthRepository {
+  @factoryMethod
+  const factory AuthRepository(
+    AuthRemoteDataSource authRemoteDataSource,
+    AuthSession authSession,
+  ) = AuthRepositoryImpl;
+
+  Future<ApiResult<RequestOtpResponse>> login(
+    RequestOtpRequest requestOtpRequest,
+  );
+
+  Future<ApiResult<AuthResponse>> verifyOtp(
+      VerifyOtpRequest verifyOtpRequest,
+  );
+
+  /// Clears the local session first so logout works offline.
+  Future<void> logout();
+}

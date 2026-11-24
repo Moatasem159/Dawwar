@@ -12,7 +12,7 @@ part 'auth_remote_data_source.g.dart';
 
 @lazySingleton
 @RestApi()
-abstract class AuthRemoteDataSource {
+abstract interface class AuthRemoteDataSource {
   @factoryMethod
   factory AuthRemoteDataSource(Dio dio) = _AuthRemoteDataSource;
 
@@ -26,8 +26,8 @@ abstract class AuthRemoteDataSource {
     @Body() VerifyOtpRequestModel verifyOtpRequestModel,
   );
 
-  @POST("/auth/token/refresh")
-  Future<AuthTokensModel> refreshToken(
+  @POST('/auth/logout')
+  Future<void> logout(
     @Body() RefreshTokenRequestModel refreshTokenRequestModel,
   );
 }
