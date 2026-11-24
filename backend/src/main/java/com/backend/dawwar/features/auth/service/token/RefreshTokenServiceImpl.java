@@ -40,9 +40,9 @@ public class RefreshTokenServiceImpl implements IRefreshTokenService {
         saveRefreshToken(refreshToken, userId.getId(), familyId);
         return new TokenResponseDto(
                 accessToken,
-                tokenProperties.accessTokenExpiry().toSeconds(),
+                tokenProperties.accessTokenExpiry(),
                 refreshToken,
-                tokenProperties.refreshTokenExpiry().toSeconds());
+                tokenProperties.refreshTokenExpiry());
     }
 
     // Rotate the refresh token and issue a new access token.
