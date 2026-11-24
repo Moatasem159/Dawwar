@@ -24,6 +24,7 @@ import '../../features/auth/domain/repository/auth_repository.dart' as _i961;
 import '../../features/settings/cubits/settings_cubit.dart' as _i993;
 import '../api/dio_factory.dart' as _i1008;
 import '../api/interceptors/accept_language_interceptor.dart' as _i41;
+import '../api/interceptors/auth_interceptor.dart' as _i861;
 import '../auth/auth_session.dart' as _i286;
 import '../storage/shared_preferences_factory.dart' as _i320;
 
@@ -59,8 +60,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i41.AcceptLanguageInterceptor>(
       () => _i41.AcceptLanguageInterceptor(gh<_i993.SettingsCubit>()),
     );
+    gh.lazySingleton<_i861.AuthInterceptor>(
+      () => _i861.AuthInterceptor(
+        gh<_i286.AuthSession>(),
+        gh<_i41.AcceptLanguageInterceptor>(),
+      ),
+    );
     gh.lazySingleton<_i361.Dio>(
-      () => dioFactory.createInstance(gh<_i41.AcceptLanguageInterceptor>()),
+      () => dioFactory.createInstance(
+        gh<_i41.AcceptLanguageInterceptor>(),
+        gh<_i861.AuthInterceptor>(),
+      ),
     );
     gh.lazySingleton<_i865.AuthRemoteDataSource>(
       () => _i865.AuthRemoteDataSource(gh<_i361.Dio>()),

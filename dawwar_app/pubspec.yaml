@@ -57,7 +57,7 @@ dependencies:
   flutter_secure_storage: ^11.2.0
 dev_dependencies:
   # Official lint rules for development when using the bloc state management library.
-  bloc_lint: ^0.4.3
+  bloc_lint: ^0.4.4
   #A build system for Dart code generation and modular compilation.
   build_runner: ^2.16.1
   # Recommended lints for Flutter apps.

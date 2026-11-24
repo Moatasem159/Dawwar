@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:dawwar_app/core/api/interceptors/accept_language_interceptor.dart';
+import 'package:dawwar_app/core/api/interceptors/auth_interceptor.dart';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:injectable/injectable.dart';
@@ -7,8 +8,8 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 @module
 abstract class DioFactory {
   @lazySingleton
-  Dio createInstance(AcceptLanguageInterceptor acceptLanguageInterceptor) {
-    return buildDio(interceptors: [acceptLanguageInterceptor]);
+  Dio createInstance(AcceptLanguageInterceptor acceptLanguageInterceptor,AuthInterceptor authInterceptor) {
+    return buildDio(interceptors: [acceptLanguageInterceptor,authInterceptor]);
   }
 }
 
@@ -20,6 +21,7 @@ Dio buildDio({List<Interceptor> interceptors = const []}) {
     ..options.baseUrl = baseUrl
     ..options.headers = {
       "Content-Type": "application/json",
+      //Api Version 1
       "Accept": "application/vnd.dawwar+json;v=1.0",
     }
     ..options.sendTimeout = timeout

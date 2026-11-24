@@ -1,5 +1,4 @@
 import 'package:dawwar_app/features/auth/data/model/auth_response_model.dart';
-import 'package:dawwar_app/features/auth/data/model/auth_tokens_model.dart';
 import 'package:dawwar_app/features/auth/data/model/refresh_token_request_model.dart';
 import 'package:dawwar_app/features/auth/data/model/request_otp_request_model.dart';
 import 'package:dawwar_app/features/auth/data/model/request_otp_response_model.dart';
