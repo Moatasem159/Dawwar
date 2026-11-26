@@ -90,8 +90,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i48.LogoutUsecase>(
       () => _i48.LogoutUsecase(gh<_i961.AuthRepository>()),
     );
-    gh.lazySingleton<_i503.VerifySignupOtpUsecase>(
-      () => _i503.VerifySignupOtpUsecase(gh<_i961.AuthRepository>()),
+    gh.lazySingleton<_i503.VerifyOtpUsecase>(
+      () => _i503.VerifyOtpUsecase(gh<_i961.AuthRepository>()),
     );
     return this;
   }

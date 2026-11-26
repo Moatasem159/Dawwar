@@ -27,7 +27,6 @@ class _ButtonTheme {
       elevation: _elevation,
       fixedSize: const WidgetStatePropertyAll(Size.fromHeight(48)),
       shape: const WidgetStatePropertyAll(_shape),
-      animationDuration: const Duration(milliseconds: 500),
       overlayColor: const WidgetStatePropertyAll(DarkColors.light),
       backgroundColor: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.disabled)) {
@@ -52,7 +51,6 @@ class _ButtonTheme {
       elevation: _elevation,
       fixedSize: const WidgetStatePropertyAll(Size.fromHeight(48)),
       shape: const WidgetStatePropertyAll(_shape),
-      animationDuration: const Duration(milliseconds: 500),
       overlayColor: const WidgetStatePropertyAll(DarkColors.light),
       backgroundColor: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.disabled)) {

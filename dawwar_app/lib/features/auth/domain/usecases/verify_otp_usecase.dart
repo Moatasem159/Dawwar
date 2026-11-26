@@ -5,10 +5,10 @@ import 'package:dawwar_app/features/auth/domain/repository/auth_repository.dart'
 import 'package:injectable/injectable.dart';
 
 @lazySingleton
-class VerifySignupOtpUsecase {
+class VerifyOtpUsecase {
   final AuthRepository _authRepository;
 
-  const VerifySignupOtpUsecase(this._authRepository);
+  const VerifyOtpUsecase(this._authRepository);
 
   Future<ApiResult<AuthResponse>> call(
     VerifyOtpRequest verifyOtpRequest,

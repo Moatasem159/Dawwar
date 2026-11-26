@@ -98,10 +98,13 @@ class _LoginFormState extends State<LoginForm> {
   @override
   Widget build(BuildContext context) {
     return BlocListener<LoginCubit, LoginState>(
+      listenWhen: (previous, current) =>
+          current is RequestOtpSuccess || current is RequestOtpError,
       listener: (context, state) {
         if (state is RequestOtpSuccess) {
           OtpRoute(
             OtpScreenParams(
+              countryCode: _countryCode.iso,
               dialCode: _countryCode.code,
               phoneNumber: _phoneNumberController.text,
               expiresInSeconds: state.response.expiresInSeconds,

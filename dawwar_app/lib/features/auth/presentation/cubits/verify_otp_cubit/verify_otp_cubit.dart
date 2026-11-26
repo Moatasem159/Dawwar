@@ -8,19 +8,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 part 'verify_otp_state.dart';
 
 class VerifyOtpCubit extends Cubit<VerifyOtpState> {
-  final VerifySignupOtpUsecase _verifySignupOtpUsecase;
+  final VerifyOtpUsecase _verifyOtpUsecase;
 
-  new(this._verifySignupOtpUsecase) : super(VerifyOtpInitial());
+  new(this._verifyOtpUsecase) : super(VerifyOtpInitial());
 
   Future<void> verifyOtp(VerifyOtpRequest params) async {
-    if (state is VerifySignupOtpLoading) return;
-    emit(VerifySignupOtpLoading());
-    final ApiResult<AuthResponse> result = await _verifySignupOtpUsecase(
+    if (state is VerifyOtpLoading) return;
+    emit(VerifyOtpLoading());
+    final ApiResult<AuthResponse> result = await _verifyOtpUsecase(
       params,
     );
     result.when(
-      success: (data) => emit(VerifySignupOtpSuccess(data)),
-      failure: (error) => emit(VerifySignupOtpError(error.message)),
+      success: (data) => emit(VerifyOtpSuccess(data)),
+      failure: (error) => emit(VerifyOtpError(error.message)),
     );
   }
 }

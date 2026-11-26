@@ -9,20 +9,20 @@ sealed class VerifyOtpState extends Equatable {
 final class VerifyOtpInitial extends VerifyOtpState {
 
 }
-final class VerifySignupOtpLoading extends VerifyOtpState {}
+final class VerifyOtpLoading extends VerifyOtpState {}
 
-final class VerifySignupOtpSuccess extends VerifyOtpState {
+final class VerifyOtpSuccess extends VerifyOtpState {
   final AuthResponse data;
 
-  const VerifySignupOtpSuccess(this.data);
+  const VerifyOtpSuccess(this.data);
   @override
   List<Object> get props => [data];
 }
 
-final class VerifySignupOtpError extends VerifyOtpState {
+final class VerifyOtpError extends VerifyOtpState {
   final String error;
 
-  const VerifySignupOtpError(this.error);
+  const VerifyOtpError(this.error);
   @override
   List<Object> get props => [error];
 }

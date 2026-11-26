@@ -137,9 +137,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorRequestCancelled => 'تم إلغاء الطلب.';
 
   @override
-  String get errorUnknown => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+  String get errorUnknown => '.حدث خطأ ما. يرجى المحاولة مرة أخرى';
 
   @override
   String get sessionExpired =>
-      'انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.';
+      '.انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى';
 }

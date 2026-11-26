@@ -2,9 +2,16 @@ import 'package:dawwar_app/core/l10n/localizations_extension.dart';
 import 'package:dawwar_app/core/theme/sizes/spacing.dart';
 import 'package:dawwar_app/core/widgets/custom_button.dart';
 import 'package:dawwar_app/features/auth/domain/entity/otp_screen_params.dart';
+import 'package:dawwar_app/features/auth/domain/entity/verify_otp_request.dart';
+import 'package:dawwar_app/features/auth/presentation/cubits/verify_otp_cubit/verify_otp_cubit.dart';
 import 'package:dawwar_app/features/auth/presentation/widgets/otp_screen_widgets/pin_fields.dart';
 import 'package:dawwar_app/features/auth/presentation/widgets/otp_screen_widgets/resend_button.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+
+part 'OtpField.dart';
+
+part 'send_button.dart';
 
 class OtpForm extends StatefulWidget {
   final OtpScreenParams params;
@@ -25,7 +32,7 @@ class _OtpFormState extends State<OtpForm> {
     super.initState();
     _otpController = TextEditingController();
     _formKey = GlobalKey<FormState>();
-    _isEnabled= ValueNotifier(false);
+    _isEnabled = ValueNotifier(false);
   }
 
   void _updateEnabled(String? otp) {
@@ -33,14 +40,16 @@ class _OtpFormState extends State<OtpForm> {
   }
 
   void _send() {
-    if (_formKey.currentState!.validate()) {}
-    // context.read<SignupOtpCubit>().verifyOtp(
-    //   VerifyOtpRequest(
-    //     otp: _otpController.text,
-    //     countryCode: widget.params.countryCode,
-    //     phoneNumber: widget.params.phoneNumber,
-    //   ),
-    // );
+    if (_formKey.currentState!.validate()) {
+      context.read<VerifyOtpCubit>().verifyOtp(
+        VerifyOtpRequest(
+          otp: _otpController.text,
+          countryCode: widget.params.countryCode,
+          phoneNumber: widget.params.phoneNumber,
+        ),
+      );
+    }
+
   }
 
   @override
@@ -52,45 +61,41 @@ class _OtpFormState extends State<OtpForm> {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Padding(
-        padding: const .symmetric(horizontal: AppSpacing.s22),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            mainAxisAlignment: .spaceBetween,
-            children: [
-              Column(
-                spacing: AppSpacing.s12,
-                children: [
-                  PinFields(
-                    otpController: _otpController,
-                    onChange: (otp) => _updateEnabled(otp),
-                    validator: (value) {
-                      //ADD Error Code State:context.l10n.wrongCodeTryAgain;
-                      return null;
-                    },
-                    phoneNumber: widget.params.completePhoneNumber,
-                  ),
-                  ResendButton(params: widget.params, expireInSeconds: 120)
-                ],
-              ),
-              Column(
-                spacing: AppSpacing.s8,
-                children: [
-                  ValueListenableBuilder(
-                    valueListenable: _isEnabled,
-                    builder: (context, value, child) {
-                      return CustomButton(
-                        onTap: value ? _send : null,
-                        title: context.l10n.send,
-                      );
-                    },
-                  ),
-                  const SizedBox.shrink(),
-                ],
-              ),
-            ],
+    return BlocListener<VerifyOtpCubit, VerifyOtpState>(
+      listenWhen: (previous, current) => current is VerifyOtpSuccess,
+      listener: (context, state) {
+        if (state is VerifyOtpSuccess) {
+          //TODO:Navigate to Home;
+        }
+      },
+      child: Expanded(
+        child: Padding(
+          padding: const .symmetric(horizontal: AppSpacing.s22),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              spacing: AppSpacing.s8,
+              children: [
+                Column(
+                  spacing: AppSpacing.s12,
+                  children: [
+                    _OtpField(
+                      otpController: _otpController,
+                      onCompleted: _send,
+                      onChange: (otp) => _updateEnabled(otp),
+                      phoneNumber: widget.params.completePhoneNumber,
+                    ),
+                    ResendButton(
+                      params: widget.params,
+                      expireInSeconds: widget.params.expiresInSeconds,
+                    ),
+                  ],
+                ),
+                const Spacer(),
+                _SendButton(isEnabled: _isEnabled, onTap: _send),
+                const SizedBox.shrink(),
+              ],
+            ),
           ),
         ),
       ),

@@ -10,12 +10,17 @@ class PinFields extends StatelessWidget {
   final TextEditingController _otpController;
   final FormFieldValidator<String>? validator;
   final void Function(String? otp)? onChange;
+  final ValueChanged<String>? onCompleted;
+  final String? errorText;
 
   const PinFields({
     super.key,
     required this._otpController,
     required this.phoneNumber,
-    this.validator,  this.onChange,
+    this.validator,
+    this.onChange,
+    this.onCompleted,
+    required this.errorText,
   });
 
   @override
@@ -81,7 +86,11 @@ class PinFields extends StatelessWidget {
                 ),
               );
             },
-            onChanged:onChange,
+            onChanged: onChange,
+            onCompleted: onCompleted,
+            errorText: errorText,
+            forceErrorState: errorText != null,
+            showErrorWhenFocused: false,
           ),
         ),
       ],
