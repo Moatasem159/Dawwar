@@ -12,14 +12,18 @@ class LoginCubit extends Cubit<LoginState> {
 
   new(this._loginUsecase) : super(LoginInitial());
 
-  Future<void> login(RequestOtpRequest requestOtpRequest) async {
+  Future<void> login(
+    RequestOtpRequest requestOtpRequest, [
+    bool isResend = false,
+  ]) async {
     if (state is RequestOtpLoading) return;
     emit(RequestOtpLoading());
     final ApiResult<RequestOtpResponse> result = await _loginUsecase(
       requestOtpRequest,
     );
     result.when(
-      success: (response) => emit(RequestOtpSuccess(response)),
+      success: (response) =>
+          emit(RequestOtpSuccess(response, isResend: isResend)),
       failure: (error) => emit(RequestOtpError(error.message)),
     );
   }

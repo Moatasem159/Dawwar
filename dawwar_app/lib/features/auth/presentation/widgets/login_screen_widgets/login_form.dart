@@ -101,13 +101,13 @@ class _LoginFormState extends State<LoginForm> {
       listenWhen: (previous, current) =>
           current is RequestOtpSuccess || current is RequestOtpError,
       listener: (context, state) {
-        if (state is RequestOtpSuccess) {
+        if (state is RequestOtpSuccess && !state.isResend) {
           OtpRoute(
             OtpScreenParams(
               countryCode: _countryCode.iso,
               dialCode: _countryCode.code,
               phoneNumber: _phoneNumberController.text,
-              expiresInSeconds: state.response.expiresInSeconds,
+              expiresInSeconds: state.data.expiresInSeconds,
             ),
           ).push(context);
         }

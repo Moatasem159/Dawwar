@@ -1,5 +1,6 @@
 import 'package:dawwar_app/core/auth/auth_session.dart';
 import 'package:dawwar_app/features/auth/domain/entity/otp_screen_params.dart';
+import 'package:dawwar_app/features/auth/presentation/screens/auh_shell_route.dart';
 import 'package:dawwar_app/features/auth/presentation/screens/login_screen.dart';
 import 'package:dawwar_app/features/auth/presentation/screens/otp_screen.dart';
 import 'package:dawwar_app/features/settings/presentation/screens/on_boarding_screen.dart';

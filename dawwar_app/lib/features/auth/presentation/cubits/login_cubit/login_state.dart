@@ -12,12 +12,13 @@ final class LoginInitial extends LoginState {}
 final class RequestOtpLoading extends LoginState {}
 
 final class RequestOtpSuccess extends LoginState {
-  final RequestOtpResponse response;
+  final bool isResend;
+  final RequestOtpResponse data;
 
-  const new(this.response);
+  const new(this.data, {required this.isResend});
 
   @override
-  List<Object> get props => [response];
+  List<Object> get props => [data];
 }
 
 final class RequestOtpError extends LoginState {

@@ -2,7 +2,6 @@ part of '../app_router.dart';
 
 enum LoginStatus { oldLogin, newLogin }
 
-@TypedGoRoute<LoginRoute>(path: '/login:loginStatus')
 class LoginRoute extends GoRouteData with $LoginRoute {
   final LoginStatus loginStatus;
 
@@ -20,7 +19,6 @@ class LoginRoute extends GoRouteData with $LoginRoute {
   }
 }
 
-@TypedGoRoute<OtpRoute>(path: '/otp')
 class OtpRoute extends GoRouteData with $OtpRoute {
   final OtpScreenParams $extra;
 
@@ -34,6 +32,29 @@ class OtpRoute extends GoRouteData with $OtpRoute {
       name: state.name,
       restorationId: state.uri.path,
       child: OtpScreen(params: $extra),
+    );
+  }
+}
+
+@TypedShellRoute<SignupShellRoute>(
+  routes: <TypedRoute<RouteData>>[
+    TypedGoRoute<LoginRoute>(path: '/login:loginStatus'),
+    TypedGoRoute<OtpRoute>(path: '/otp'),
+  ],
+)
+class SignupShellRoute extends ShellRouteData {
+  const SignupShellRoute();
+
+  @override
+  Page<void> pageBuilder(BuildContext context,
+      GoRouterState state,
+      Widget navigator,) {
+    return HorizontalSlide(
+      key: state.pageKey,
+      direction: .rightToLeft,
+      name: state.name,
+      restorationId: state.uri.path,
+      child: AuthShellRoute(child: navigator),
     );
   }
 }

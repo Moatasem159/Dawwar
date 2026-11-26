@@ -85,9 +85,8 @@ class _OtpFormState extends State<OtpForm> {
                       onChange: (otp) => _updateEnabled(otp),
                       phoneNumber: widget.params.completePhoneNumber,
                     ),
-                    ResendButton(
+                    ResendButtonBuilder(
                       params: widget.params,
-                      expireInSeconds: widget.params.expiresInSeconds,
                     ),
                   ],
                 ),

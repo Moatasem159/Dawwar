@@ -13,6 +13,15 @@ class OtpScreenParams extends Equatable {
     required this.countryCode,
   });
 
+  OtpScreenParams empty() {
+    return OtpScreenParams(
+      phoneNumber: phoneNumber,
+      dialCode: dialCode,
+      expiresInSeconds: 0,
+      countryCode: countryCode,
+    );
+  }
+
   String get completePhoneNumber => "$dialCode$phoneNumber";
 
   @override
