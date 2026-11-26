@@ -266,6 +266,12 @@ abstract class AppLocalizations {
   /// **'ابحث عن الدولة او كود الدولة...'**
   String get searchCountryOrCode;
 
+  /// No description provided for @invalidPhoneNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف غير صالح للكود {countryCode}'**
+  String invalidPhoneNumber(Object countryCode);
+
   /// No description provided for @noResult.
   ///
   /// In ar, this message translates to:

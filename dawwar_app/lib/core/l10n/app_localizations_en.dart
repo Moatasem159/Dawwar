@@ -101,6 +101,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchCountryOrCode => 'Search country or code…';
 
   @override
+  String invalidPhoneNumber(Object countryCode) {
+    return 'phone number is not valid for region $countryCode';
+  }
+
+  @override
   String get noResult => 'No result';
 
   @override

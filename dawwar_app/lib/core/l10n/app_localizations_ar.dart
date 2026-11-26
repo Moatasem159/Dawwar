@@ -101,6 +101,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searchCountryOrCode => 'ابحث عن الدولة او كود الدولة...';
 
   @override
+  String invalidPhoneNumber(Object countryCode) {
+    return 'رقم الهاتف غير صالح للكود $countryCode';
+  }
+
+  @override
   String get noResult => 'لا توجد نتائج';
 
   @override

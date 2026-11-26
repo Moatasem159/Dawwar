@@ -21,6 +21,9 @@ import '../../features/auth/data/sources/local/auth_local_data_source.dart'
 import '../../features/auth/data/sources/remote/auth_remote_data_source.dart'
     as _i865;
 import '../../features/auth/domain/repository/auth_repository.dart' as _i961;
+import '../../features/auth/domain/usecases/login_usecase.dart' as _i188;
+import '../../features/auth/domain/usecases/logout_usecase.dart' as _i48;
+import '../../features/auth/domain/usecases/verify_otp_usecase.dart' as _i503;
 import '../../features/settings/cubits/settings_cubit.dart' as _i993;
 import '../api/dio_factory.dart' as _i1008;
 import '../api/interceptors/accept_language_interceptor.dart' as _i41;
@@ -80,6 +83,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i865.AuthRemoteDataSource>(),
         gh<_i286.AuthSession>(),
       ),
+    );
+    gh.lazySingleton<_i188.LoginUsecase>(
+      () => _i188.LoginUsecase(gh<_i961.AuthRepository>()),
+    );
+    gh.lazySingleton<_i48.LogoutUsecase>(
+      () => _i48.LogoutUsecase(gh<_i961.AuthRepository>()),
+    );
+    gh.lazySingleton<_i503.VerifySignupOtpUsecase>(
+      () => _i503.VerifySignupOtpUsecase(gh<_i961.AuthRepository>()),
     );
     return this;
   }

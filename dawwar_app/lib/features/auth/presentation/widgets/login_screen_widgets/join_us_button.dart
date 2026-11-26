@@ -1,11 +1,7 @@
-import 'package:dawwar_app/core/l10n/localizations_extension.dart';
-import 'package:dawwar_app/core/route/app_router.dart';
-import 'package:dawwar_app/core/theme/themes_extension.dart';
-import 'package:flutter/gestures.dart';
-import 'package:material_ui/material_ui.dart';
+part of 'login_form.dart';
 
-class JoinUsButton extends StatelessWidget {
-  const new({super.key});
+class _JoinUsButton extends StatelessWidget {
+  const new();
 
   @override
   Widget build(BuildContext context) {

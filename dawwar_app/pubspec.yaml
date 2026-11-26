@@ -36,7 +36,7 @@ dependencies:
   # The official Flutter Cupertino Design Library.
   cupertino_ui: ^1.1.7
   # Flutter widgets that make it easy to implement the Bloc.
-  flutter_bloc: ^9.1.1
+  flutter_bloc: ^9.1.2
   # An extension to the bloc library which automatically persists and restores bloc states.
   hydrated_bloc: ^11.0.0
   # Flutter plugin for getting commonly used locations on host platform file systems.
@@ -53,6 +53,8 @@ dependencies:
   pretty_dio_logger: ^1.4.0
   # Flutter plugin for reading and writing simple key-value pairs
   shared_preferences: ^2.5.6
+  # Dart library for parsing phone numbers.
+  phone_numbers_parser: ^9.2.0
   # Stores data in the iOS Keychain / Android Keystore.
   flutter_secure_storage: ^11.2.0
 dev_dependencies:

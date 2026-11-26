@@ -19,9 +19,12 @@ part 'themes/card_theme.dart';
 
 part 'themes/search_bar_theme.dart';
 
+part 'themes/snake_bar_theme.dart';
+
 part 'themes/bottom_sheet_theme.dart';
 
 part 'themes/check_box_theme.dart';
+part 'themes/progress_indicator_theme.dart';
 
 final class AppTheme {
   const AppTheme();
@@ -38,6 +41,8 @@ final class AppTheme {
     searchBarTheme: _SearchBarTheme.light,
     bottomSheetTheme: _BottomSheetTheme.light,
     checkboxTheme: _CheckBoxTheme.light,
+    snackBarTheme: _SnackBarTheme.light,
+    progressIndicatorTheme: _ProgressIndicatorTheme.light,
     textSelectionTheme: const TextSelectionThemeData(
       cursorColor: LightColors.primary,
     ),
@@ -49,7 +54,7 @@ final class AppTheme {
       TextColors(
         primary: LightColors.textPrimary,
         secondary: LightColors.textSecondary,
-        error: LightColors.error
+        error: LightColors.error,
       ),
     ],
   );
@@ -66,6 +71,8 @@ final class AppTheme {
     searchBarTheme: _SearchBarTheme.dark,
     bottomSheetTheme: _BottomSheetTheme.dark,
     checkboxTheme: _CheckBoxTheme.dark,
+    snackBarTheme: _SnackBarTheme.dark,
+    progressIndicatorTheme: _ProgressIndicatorTheme.dark,
     textSelectionTheme: const TextSelectionThemeData(
       cursorColor: DarkColors.primary,
     ),
@@ -77,7 +84,7 @@ final class AppTheme {
       TextColors(
         primary: DarkColors.textPrimary,
         secondary: DarkColors.textSecondary,
-        error: DarkColors.error
+        error: DarkColors.error,
       ),
     ],
   );

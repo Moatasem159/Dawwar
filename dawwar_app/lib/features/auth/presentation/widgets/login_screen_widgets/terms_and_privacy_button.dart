@@ -1,16 +1,12 @@
-import 'package:dawwar_app/core/l10n/localizations_extension.dart';
-import 'package:dawwar_app/core/theme/themes_extension.dart';
-import 'package:dawwar_app/core/widgets/custom_check_box.dart';
-import 'package:flutter/gestures.dart';
-import 'package:material_ui/material_ui.dart';
-class TermsAndPrivacyButton extends StatefulWidget {
+part of 'login_form.dart';
+class _TermsAndPrivacyButton extends StatefulWidget {
   final void Function(bool? isChecked)? onCheck;
-  const TermsAndPrivacyButton({super.key, this.onCheck});
+  const _TermsAndPrivacyButton({this.onCheck});
   @override
-  State<TermsAndPrivacyButton> createState() => _TermsAndPrivacyButtonState();
+  State<_TermsAndPrivacyButton> createState() => _TermsAndPrivacyButtonState();
 }
 
-class _TermsAndPrivacyButtonState extends State<TermsAndPrivacyButton> {
+class _TermsAndPrivacyButtonState extends State<_TermsAndPrivacyButton> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;

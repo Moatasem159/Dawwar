@@ -3,7 +3,6 @@ import 'package:dawwar_app/features/auth/presentation/widgets/login_screen_widge
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-
 class CustomTextFormField extends StatelessWidget {
   final TextEditingController? controller;
   final String title;
@@ -12,28 +11,34 @@ class CustomTextFormField extends StatelessWidget {
   final bool isPhoneField;
   final CountryCode? initialCountryCode;
   final TextInputType? keyboardType;
-  final ValueChanged<CountryCode>? onChanged;
+  final ValueChanged<CountryCode>? onCountryChanged;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmit;
   final List<TextInputFormatter>? inputFormatters;
   final FormFieldValidator<String>? validator;
   final bool obscureText;
   final AutovalidateMode? autovalidateMode;
-  final TextDirection ?textDirection;
+  final TextDirection? textDirection;
+  final TextInputAction ?textInputAction;
 
   const CustomTextFormField({
     super.key,
     this.controller,
     required this.title,
     required this.hint,
+    this.onChanged,
     this.prefixIcon,
     this.keyboardType,
     this.inputFormatters,
     this.validator,
     this.obscureText = false,
-    this.autovalidateMode, this.textDirection,
-  }) : onChanged = null,
-  // A phone field needs a country code: use .withCountryCode.
-        isPhoneField = false,
-        initialCountryCode = null;
+    this.autovalidateMode,
+    this.textDirection,
+    this.textInputAction, this.onSubmit,
+  }) : onCountryChanged = null,
+       // A phone field needs a country code: use .withCountryCode.
+       isPhoneField = false,
+       initialCountryCode = null;
 
   const CustomTextFormField.withCountryCode({
     super.key,
@@ -42,13 +47,15 @@ class CustomTextFormField extends StatelessWidget {
     required this.hint,
     this.prefixIcon,
     this.keyboardType,
-    required this.onChanged,
+    required this.onCountryChanged,
     this.inputFormatters,
     this.validator,
+    this.onChanged,
     required this.initialCountryCode,
     this.obscureText = false,
     this.autovalidateMode,
     this.textDirection,
+    this.textInputAction, this.onSubmit,
   }) : isPhoneField = true;
 
   @override
@@ -57,8 +64,9 @@ class CustomTextFormField extends StatelessWidget {
       spacing: 14,
       crossAxisAlignment: .start,
       children: [
-        Text(title,
-          style: context.s16.regular.withColor(context.textColors.primary)
+        Text(
+          title,
+          style: context.s16.regular.withColor(context.textColors.primary),
         ),
         Row(
           spacing: 8,
@@ -69,7 +77,7 @@ class CustomTextFormField extends StatelessWidget {
               Expanded(
                 flex: 1,
                 child: CountryCodePicker(
-                  onChanged: onChanged,
+                  onChanged: onCountryChanged,
                   initialValue: initialCountryCode!,
                 ),
               ),
@@ -83,6 +91,9 @@ class CustomTextFormField extends StatelessWidget {
                 keyboardType: keyboardType,
                 inputFormatters: inputFormatters,
                 validator: validator,
+                onChanged: onChanged,
+                textInputAction: textInputAction,
+                onFieldSubmitted: onSubmit,
                 onTapOutside: (event) =>
                     FocusManager.instance.primaryFocus?.unfocus(),
                 decoration: InputDecoration(

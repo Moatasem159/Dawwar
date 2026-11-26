@@ -18,13 +18,14 @@ class OtpForm extends StatefulWidget {
 class _OtpFormState extends State<OtpForm> {
   late final TextEditingController _otpController;
   late final GlobalKey<FormState> _formKey;
-  final ValueNotifier<bool> _isEnabled = ValueNotifier(false);
+  late final ValueNotifier<bool> _isEnabled;
 
   @override
   void initState() {
     super.initState();
     _otpController = TextEditingController();
     _formKey = GlobalKey<FormState>();
+    _isEnabled= ValueNotifier(false);
   }
 
   void _updateEnabled(String? otp) {
@@ -45,6 +46,7 @@ class _OtpFormState extends State<OtpForm> {
   @override
   void dispose() {
     _otpController.dispose();
+    _isEnabled.dispose();
     super.dispose();
   }
 

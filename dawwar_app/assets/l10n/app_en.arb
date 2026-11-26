@@ -46,6 +46,14 @@
   "resendTheCode": "Resend the code",
   "wrongCodeTryAgain": "Wrong code, try again",
   "searchCountryOrCode": "Search country or code…",
+  "invalidPhoneNumber": "phone number is not valid for region {countryCode}",
+  "@invalidPhoneNumber": {
+    "placeHolders": {
+      "countryCode": {
+        "type": "String"
+      }
+    }
+  },
   "noResult": "No result",
   "phoneRequired": "Please enter your phone number",
   "send": "Send",

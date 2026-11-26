@@ -45,6 +45,14 @@
   "resendTheCode": "إعادة ارسال الرمز",
   "wrongCodeTryAgain": "الكود غير صحيح، حاول مرة تانية",
   "searchCountryOrCode": "ابحث عن الدولة او كود الدولة...",
+  "invalidPhoneNumber": "رقم الهاتف غير صالح للكود {countryCode}",
+  "@invalidPhoneNumber": {
+    "placeHolders": {
+      "countryCode": {
+        "type": "String"
+      }
+    }
+  },
   "noResult": "لا توجد نتائج",
   "phoneRequired": "يرجى إدخال رقم الهاتف",
   "send": "إرسال",

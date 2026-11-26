@@ -13,6 +13,7 @@ part 'auth_response_model.g.dart';
 class AuthResponseModel extends AuthResponse {
   const new({required super.tokens, required super.user});
 
+
   factory AuthResponseModel.fromJson(Map<String, dynamic> json) =>
       _$AuthResponseModelFromJson(json);
 }

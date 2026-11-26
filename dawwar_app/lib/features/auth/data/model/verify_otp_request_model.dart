@@ -11,5 +11,12 @@ class VerifyOtpRequestModel extends VerifyOtpRequest {
     required super.otp,
   });
 
+  factory VerifyOtpRequestModel.fromEntity(VerifyOtpRequest entity) =>
+      VerifyOtpRequestModel(
+        otp: entity.otp,
+        phoneNumber: entity.phoneNumber,
+        countryCode: entity.countryCode,
+      );
+
   Map<String, dynamic> toJson() => _$VerifyOtpRequestModelToJson(this);
 }
