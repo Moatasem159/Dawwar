@@ -64,5 +64,6 @@
   "errorBadCertificate": "A secure connection could not be established.",
   "errorRequestCancelled": "The request was cancelled.",
   "errorUnknown": "Something went wrong. Please try again.",
-  "sessionExpired": "Your session has expired. Please sign in again."
+  "sessionExpired": "Your session has expired. Please sign in again.",
+  "languageHint": "Screens will switch to Arabic and layouts will flip automatically."
 }

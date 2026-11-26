@@ -24,9 +24,11 @@ class PageThree extends StatelessWidget {
                       spacing: 8,
                       children: [
                         Icon(AppIcons.shield, color: context.primary),
-                        Text(
-                          context.l10n.fullCheckUp,
-                          style: context.s10.bold.withColor(Colors.white),
+                        Expanded(
+                          child: Text(
+                            context.l10n.fullCheckUp,
+                            style: context.s10.bold.withColor(Colors.white),
+                          ),
                         ),
                       ],
                     ),
@@ -37,9 +39,11 @@ class PageThree extends StatelessWidget {
                       spacing: 8,
                       children: [
                         Icon(AppIcons.gem, color: context.primary),
-                        Text(
-                          context.l10n.pointsWithBooking,
-                          style: context.s10.bold.withColor(Colors.white),
+                        Expanded(
+                          child: Text(
+                            context.l10n.pointsWithBooking,
+                            style: context.s10.bold.withColor(Colors.white),
+                          ),
                         ),
                       ],
                     ),

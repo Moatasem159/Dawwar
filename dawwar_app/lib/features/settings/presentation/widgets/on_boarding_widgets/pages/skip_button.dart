@@ -11,10 +11,16 @@ class SkipButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => WelcomeRoute().go(context),
-      child: Padding(
+      child: Container(
         padding: const .symmetric(
-          horizontal: AppSpacing.s22,
-          vertical: AppSpacing.s12,
+          horizontal: AppSpacing.s12,
+          vertical: AppSpacing.s8,
+        ),
+        decoration: ShapeDecoration(
+          color: context.colorScheme.surfaceContainer,
+          shape: RoundedSuperellipseBorder(
+            borderRadius: .circular(AppSpacing.s12),
+          ),
         ),
         child: Text(
           context.l10n.skip,

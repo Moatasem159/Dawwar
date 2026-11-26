@@ -18,7 +18,7 @@ class AuthSession extends ChangeNotifier {
   bool get isAuthenticated => _tokens != null;
   Stream<void> get onSessionExpired => _expiredController.stream;
   Future<void> restore() async {
-    final AuthTokens? saved = await _authLocalDataSource.read();
+    final AuthTokens? saved = await _authLocalDataSource.readTokens();
     if (saved == null || saved.isRefreshTokenExpired) {
       if (saved != null) await _authLocalDataSource.clear();
       _tokens = null;
@@ -27,7 +27,7 @@ class AuthSession extends ChangeNotifier {
     }
   }
   Future<void> save(AuthTokens tokens) async {
-    await _authLocalDataSource.write(tokens as AuthTokensModel);
+    await _authLocalDataSource.writeTokens(tokens as AuthTokensModel);
     final bool wasAuthenticated = isAuthenticated;
     _tokens = tokens;
     if (!wasAuthenticated) notifyListeners();

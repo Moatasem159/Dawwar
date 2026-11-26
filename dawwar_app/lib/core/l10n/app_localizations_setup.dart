@@ -21,9 +21,9 @@ class AppLocalizationsSetup {
     }
     return supportedLocales.first;
   }
+
   Iterable<LocalizationsDelegate<dynamic>> get delegates => [
     ...AppLocalizations.localizationsDelegates,
-    ...GlobalMaterialLocalizations.delegates
+    ...GlobalMaterialLocalizations.delegates,
   ];
-
 }

@@ -25,6 +25,7 @@ part 'themes/bottom_sheet_theme.dart';
 
 part 'themes/check_box_theme.dart';
 part 'themes/progress_indicator_theme.dart';
+part 'themes/radio_theme.dart';
 
 final class AppTheme {
   const AppTheme();
@@ -43,6 +44,7 @@ final class AppTheme {
     checkboxTheme: _CheckBoxTheme.light,
     snackBarTheme: _SnackBarTheme.light,
     progressIndicatorTheme: _ProgressIndicatorTheme.light,
+    radioTheme: _RadioTheme.light,
     textSelectionTheme: const TextSelectionThemeData(
       cursorColor: LightColors.primary,
     ),
@@ -73,6 +75,7 @@ final class AppTheme {
     checkboxTheme: _CheckBoxTheme.dark,
     snackBarTheme: _SnackBarTheme.dark,
     progressIndicatorTheme: _ProgressIndicatorTheme.dark,
+    radioTheme: _RadioTheme.dark,
     textSelectionTheme: const TextSelectionThemeData(
       cursorColor: DarkColors.primary,
     ),

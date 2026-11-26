@@ -337,6 +337,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'.انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى'**
   String get sessionExpired;
+
+  /// No description provided for @languageHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'.هتتحول الشاشات لإنجليزي وتنعكس الاتجاهات تلقائيًا'**
+  String get languageHint;
 }
 
 class _AppLocalizationsDelegate

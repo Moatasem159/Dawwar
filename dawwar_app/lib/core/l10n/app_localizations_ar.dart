@@ -142,4 +142,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get sessionExpired =>
       '.انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى';
+
+  @override
+  String get languageHint =>
+      '.هتتحول الشاشات لإنجليزي وتنعكس الاتجاهات تلقائيًا';
 }

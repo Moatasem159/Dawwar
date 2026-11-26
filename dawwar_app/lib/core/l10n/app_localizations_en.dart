@@ -143,4 +143,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionExpired =>
       'Your session has expired. Please sign in again.';
+
+  @override
+  String get languageHint =>
+      'Screens will switch to Arabic and layouts will flip automatically.';
 }

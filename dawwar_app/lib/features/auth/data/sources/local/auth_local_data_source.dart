@@ -11,9 +11,9 @@ abstract interface class AuthLocalDataSource {
   const factory AuthLocalDataSource(FlutterSecureStorage storage) =
       AuthLocalDataSourceImpl;
 
-  Future<AuthTokensModel?> read();
+  Future<AuthTokensModel?> readTokens();
 
-  Future<void> write(AuthTokensModel tokens);
+  Future<void> writeTokens(AuthTokensModel tokens);
 
   Future<void> clear();
 }
@@ -21,14 +21,14 @@ abstract interface class AuthLocalDataSource {
 class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   final FlutterSecureStorage _storage;
 
-  static const String _key = 'auth_tokens';
+  static const String _authKey = 'auth_tokens';
 
   const AuthLocalDataSourceImpl(this._storage);
 
   @override
-  Future<AuthTokensModel?> read() async {
+  Future<AuthTokensModel?> readTokens() async {
     try {
-      final String? raw = await _storage.read(key: _key);
+      final String? raw = await _storage.read(key: _authKey);
       if (raw == null) return null;
       return AuthTokensModel.fromJson(jsonDecode(raw) as Map<String, dynamic>);
     } catch (error) {
@@ -39,9 +39,9 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   }
 
   @override
-  Future<void> write(AuthTokensModel tokens) =>
-      _storage.write(key: _key, value: jsonEncode(tokens.toJson()));
+  Future<void> writeTokens(AuthTokensModel tokens) =>
+      _storage.write(key: _authKey, value: jsonEncode(tokens.toJson()));
 
   @override
-  Future<void> clear() => _storage.delete(key: _key);
+  Future<void> clear() => _storage.delete(key: _authKey);
 }
