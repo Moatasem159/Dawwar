@@ -15,11 +15,14 @@ import com.backend.dawwar.features.auth.service.otp.IOtpService;
 import com.backend.dawwar.features.auth.service.token.IRefreshTokenService;
 import com.backend.dawwar.features.auth.service.phone.PhoneNumberService;
 import com.backend.dawwar.features.auth.service.phone.PhoneNumberService.ParsedPhoneNumber;
-import com.backend.dawwar.features.user.dto.UserDto;
+import com.backend.dawwar.features.user.dto.CreateUserRequestDto;
+import com.backend.dawwar.features.user.dto.LoggedInUserDto;
 import com.backend.dawwar.features.user.entity.DawwarUser;
 import com.backend.dawwar.features.user.repository.DawwarUserRepository;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.Optional;
@@ -35,6 +38,7 @@ public class AuthServiceImpl implements IAuthService {
     private final IRefreshTokenService refreshTokenService;
     private final PhoneNumberService phoneNumberService;
     private final MessageService messageService;
+
 
     @Override
     public SendOtpResponseDto login(RequestOtpRequestDto request) {
@@ -53,7 +57,7 @@ public class AuthServiceImpl implements IAuthService {
         DawwarUser user = existing.orElseGet(() -> createUser(request));
         TokenResponseDto tokens = refreshTokenService
                 .generateAuthTokens(user, UUID.randomUUID().toString());
-        UserDto useDto = new UserDto(user.getPhoneNumber(), Optional.ofNullable(user.getDisplayName()));
+        LoggedInUserDto useDto = new LoggedInUserDto(user.getPhoneNumber(), user.getCountryCode(), user.getDisplayName());
         return new VerifyOtpResponseDto(
                 isNewUser,
                 tokens,
@@ -61,11 +65,22 @@ public class AuthServiceImpl implements IAuthService {
         );
     }
 
+    @Transactional
+    @Override
+    public LoggedInUserDto createUser(CreateUserRequestDto user) {
+        DawwarUser existingUser = userRepository.findByCountryCodeAndPhoneNumber(user.countryCode(), user.phoneNumber())
+                .orElseThrow(() -> new EntityNotFoundException("error.user-not-found"));
+        existingUser.setDisplayName(user.name());
+        existingUser.setEmail(user.email());
+        return new LoggedInUserDto(existingUser.getPhoneNumber(), existingUser.getCountryCode(), existingUser.getDisplayName());
+    }
+
     @Override
     public void logout(RefreshTokenRequestDto request) {
         refreshTokenService.revoke(request.refreshToken());
     }
 
+    @Transactional
     private DawwarUser createUser(VerifyOtpRequestDto request) {
         Role role = roleRepository.findRoleByName(AppConstants.ROLE_USER)
                 .orElseThrow(() -> new IllegalArgumentException("Role not found: " +

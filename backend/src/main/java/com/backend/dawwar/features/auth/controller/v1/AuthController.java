@@ -10,6 +10,8 @@ import com.backend.dawwar.features.auth.dto.response.SendOtpResponseDto;
 import com.backend.dawwar.features.auth.dto.response.VerifyOtpResponseDto;
 import com.backend.dawwar.features.auth.service.IAuthService;
 import com.backend.dawwar.features.auth.service.token.IRefreshTokenService;
+import com.backend.dawwar.features.user.dto.CreateUserRequestDto;
+import com.backend.dawwar.features.user.dto.LoggedInUserDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -97,6 +99,22 @@ public class AuthController {
             @Valid @RequestBody RefreshTokenRequestDto request
     ) {
         return ResponseEntity.ok(refreshTokenService.refresh(request.refreshToken()));
+    }
+
+    @PostMapping(value = "/createUser",version = "1",consumes = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(
+            summary = "Complete user data",
+            description = "Complete  the user record with name and email."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "User created"),
+            @ApiResponse(responseCode = "401", description = "Invalid email",
+                    content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
+                            schema = @Schema(implementation = ApiError.class))),
+    })
+    public LoggedInUserDto createUser(@Valid @RequestBody CreateUserRequestDto request) {
+        return authService.createUser(request);
     }
 
     @PostMapping(value = "/logout", version = "1")
