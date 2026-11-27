@@ -1,4 +1,5 @@
 import 'package:dawwar_app/core/l10n/localizations_extension.dart';
+import 'package:dawwar_app/core/route/app_router.dart';
 import 'package:dawwar_app/core/theme/sizes/spacing.dart';
 import 'package:dawwar_app/core/widgets/custom_button.dart';
 import 'package:dawwar_app/features/auth/domain/entity/otp_screen_params.dart';
@@ -49,7 +50,6 @@ class _OtpFormState extends State<OtpForm> {
         ),
       );
     }
-
   }
 
   @override
@@ -65,7 +65,7 @@ class _OtpFormState extends State<OtpForm> {
       listenWhen: (previous, current) => current is VerifyOtpSuccess,
       listener: (context, state) {
         if (state is VerifyOtpSuccess) {
-          //TODO:Navigate to Home;
+          const HomeRouteData().go(context);
         }
       },
       child: Expanded(
@@ -85,9 +85,7 @@ class _OtpFormState extends State<OtpForm> {
                       onChange: (otp) => _updateEnabled(otp),
                       phoneNumber: widget.params.completePhoneNumber,
                     ),
-                    ResendButtonBuilder(
-                      params: widget.params,
-                    ),
+                    ResendButtonBuilder(params: widget.params),
                   ],
                 ),
                 const Spacer(),

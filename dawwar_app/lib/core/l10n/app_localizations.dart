@@ -329,7 +329,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorUnknown.
   ///
   /// In ar, this message translates to:
-  /// **'.حدث خطأ ما. يرجى المحاولة مرة أخرى'**
+  /// **'حدث خطأ ما. يرجى المحاولة مرة أخرى.'**
   String get errorUnknown;
 
   /// No description provided for @sessionExpired.

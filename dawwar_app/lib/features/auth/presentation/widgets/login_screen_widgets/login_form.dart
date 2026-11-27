@@ -39,7 +39,7 @@ class _LoginFormState extends State<LoginForm> {
   late CountryCode _countryCode;
   late final ValueNotifier<bool> _isEnabled;
   late final ValueNotifier<AutovalidateMode> _autoValidateMode;
-  bool? _acceptedTerms;
+  late bool _acceptedTerms;
 
   @override
   void initState() {
@@ -49,9 +49,7 @@ class _LoginFormState extends State<LoginForm> {
     _countryCode = kCountryCodes.first;
     _isEnabled = ValueNotifier(false);
     _autoValidateMode = ValueNotifier(.disabled);
-    if (widget.loginStatus == .newLogin) {
-      _acceptedTerms = false;
-    }
+    _acceptedTerms = false;
   }
 
   void _disableValidateMode() {
@@ -64,13 +62,9 @@ class _LoginFormState extends State<LoginForm> {
   }
 
   void _updateEnabled() {
-    if (widget.loginStatus == .newLogin) {
-      _isEnabled.value =
-          (_phoneNumberController.text.length > 4 && _acceptedTerms!);
-    } else {
-      _disableValidateMode();
-      _isEnabled.value = _phoneNumberController.text.length > 4;
-    }
+    _isEnabled.value =
+        (_phoneNumberController.text.length > 4 && _acceptedTerms);
+    _disableValidateMode();
   }
 
   void _login() {
@@ -135,7 +129,6 @@ class _LoginFormState extends State<LoginForm> {
                 Column(
                   spacing: AppSpacing.s12,
                   children: [
-                    if (widget.loginStatus == .newLogin)
                       _TermsAndPrivacyButton(
                         onCheck: (isChecked) {
                           _acceptedTerms = isChecked;

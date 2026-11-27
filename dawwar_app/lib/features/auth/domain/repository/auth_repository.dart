@@ -1,5 +1,6 @@
 import 'package:dawwar_app/core/api/api_result.dart';
 import 'package:dawwar_app/core/auth/auth_session.dart';
+import 'package:dawwar_app/features/auth/data/sources/local/auth_local_data_source.dart';
 import 'package:dawwar_app/features/auth/data/sources/remote/auth_remote_data_source.dart';
 import 'package:dawwar_app/features/auth/data/repository/auth_repository_impl.dart';
 import 'package:dawwar_app/features/auth/domain/entity/auth_response.dart';
@@ -14,15 +15,14 @@ abstract interface class AuthRepository {
   const factory AuthRepository(
     AuthRemoteDataSource authRemoteDataSource,
     AuthSession authSession,
+    AuthLocalDataSource localDataSource,
   ) = AuthRepositoryImpl;
 
   Future<ApiResult<RequestOtpResponse>> login(
     RequestOtpRequest requestOtpRequest,
   );
 
-  Future<ApiResult<AuthResponse>> verifyOtp(
-      VerifyOtpRequest verifyOtpRequest,
-  );
+  Future<ApiResult<AuthResponse>> verifyOtp(VerifyOtpRequest verifyOtpRequest);
 
   /// Clears the local session first so logout works offline.
   Future<void> logout();

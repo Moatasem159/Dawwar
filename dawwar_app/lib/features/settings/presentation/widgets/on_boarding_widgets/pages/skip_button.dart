@@ -2,6 +2,8 @@ import 'package:dawwar_app/core/l10n/localizations_extension.dart';
 import 'package:dawwar_app/core/route/app_router.dart';
 import 'package:dawwar_app/core/theme/sizes/spacing.dart';
 import 'package:dawwar_app/core/theme/themes_extension.dart';
+import 'package:dawwar_app/features/settings/cubits/settings_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SkipButton extends StatelessWidget {
@@ -10,7 +12,10 @@ class SkipButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => WelcomeRoute().go(context),
+      onTap: (){
+        context.read<SettingsCubit>().completeIntro();
+        const WelcomeRoute().go(context);
+      },
       child: Container(
         padding: const .symmetric(
           horizontal: AppSpacing.s12,

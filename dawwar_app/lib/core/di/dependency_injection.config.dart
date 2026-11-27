@@ -48,20 +48,20 @@ extension GetItInjectableX on _i174.GetIt {
       () => sharedPreferencesFactory.secureStorageInstance,
     );
     gh.lazySingleton<_i993.SettingsCubit>(() => _i993.SettingsCubit());
-    gh.lazySingleton<_i625.AuthLocalDataSource>(
-      () => _i625.AuthLocalDataSource(gh<_i558.FlutterSecureStorage>()),
-    );
     gh.factory<_i320.SharedPreferencesService>(
       () => _i320.SharedPreferencesService(
         gh<_i460.SharedPreferences>(),
         gh<_i558.FlutterSecureStorage>(),
       ),
     );
-    gh.lazySingleton<_i286.AuthSession>(
-      () => _i286.AuthSession(gh<_i625.AuthLocalDataSource>()),
-    );
     gh.lazySingleton<_i41.AcceptLanguageInterceptor>(
       () => _i41.AcceptLanguageInterceptor(gh<_i993.SettingsCubit>()),
+    );
+    gh.lazySingleton<_i625.AuthLocalDataSource>(
+      () => _i625.AuthLocalDataSource(gh<_i320.SharedPreferencesService>()),
+    );
+    gh.lazySingleton<_i286.AuthSession>(
+      () => _i286.AuthSession(gh<_i625.AuthLocalDataSource>()),
     );
     gh.lazySingleton<_i861.AuthInterceptor>(
       () => _i861.AuthInterceptor(
@@ -82,6 +82,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i961.AuthRepository(
         gh<_i865.AuthRemoteDataSource>(),
         gh<_i286.AuthSession>(),
+        gh<_i625.AuthLocalDataSource>(),
       ),
     );
     gh.lazySingleton<_i188.LoginUsecase>(

@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
@@ -51,24 +52,23 @@ class SharedPreferencesService {
 
   /// Gets a value of type [T] from SharedPreferences with given [key].
   /// Returns [defaultValue] if key doesn't exist.
-  T getData<T>(String key) {
+  T? getData<T>(String key) {
     dynamic value;
     if (T == String) {
-      value = _sharedPreferences.getString(key) ?? "";
+      value = _sharedPreferences.getString(key);
     } else if (T == int) {
-      value = _sharedPreferences.getInt(key) ?? 0;
+      value = _sharedPreferences.getInt(key);
     } else if (T == bool) {
-      value = _sharedPreferences.getBool(key) ?? false;
+      value = _sharedPreferences.getBool(key);
     } else if (T == double) {
-      value = _sharedPreferences.getDouble(key) ?? 0.0;
+      value = _sharedPreferences.getDouble(key);
     } else if (T == List<String>) {
-      value = _sharedPreferences.getStringList(key) ?? <String>[];
+      value = _sharedPreferences.getStringList(key);
     } else {
       throw ArgumentError('Unsupported type: ${T.toString()}');
     }
     return value as T;
   }
-
 
   /// Removes a value from SharedPreferences with given [key].
   Future<bool> removeData(String key) async {
@@ -114,12 +114,12 @@ class SharedPreferencesService {
 
   /// Gets a String value from secure storage with given [key].
   /// Returns an empty string if key doesn't exist.
-  Future<String> getSecuredString(String key) async {
+  Future<String?> getSecuredString(String key) async {
     try {
-      return await _secureStorage.read(key: key) ?? '';
+      return await _secureStorage.read(key: key);
     } catch (e) {
       debugPrint('[$_tag] Error reading secure $key: $e');
-      return '';
+      return null;
     }
   }
 

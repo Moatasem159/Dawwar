@@ -1,6 +1,6 @@
 part of 'login_form.dart';
 class _TermsAndPrivacyButton extends StatefulWidget {
-  final void Function(bool? isChecked)? onCheck;
+  final void Function(bool isChecked)? onCheck;
   const _TermsAndPrivacyButton({this.onCheck});
   @override
   State<_TermsAndPrivacyButton> createState() => _TermsAndPrivacyButtonState();

@@ -22,7 +22,7 @@ final class SettingsState extends Equatable {
   Map<String, dynamic> toJson() => {
     'themeMode': themeMode == .light ? 'light' : 'dark',
     'locale': locale.languageCode,
-    'introCompleted': onBoardingCompleted,
+    'onBoardingCompleted': onBoardingCompleted,
   };
 
   SettingsState copyWith({

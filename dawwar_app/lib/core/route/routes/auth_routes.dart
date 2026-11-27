@@ -38,7 +38,7 @@ class OtpRoute extends GoRouteData with $OtpRoute {
 
 @TypedShellRoute<SignupShellRoute>(
   routes: <TypedRoute<RouteData>>[
-    TypedGoRoute<LoginRoute>(path: '/login:loginStatus'),
+    TypedGoRoute<LoginRoute>(path: '/login/:loginStatus'),
     TypedGoRoute<OtpRoute>(path: '/otp'),
   ],
 )

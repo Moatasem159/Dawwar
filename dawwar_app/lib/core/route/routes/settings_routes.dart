@@ -2,6 +2,8 @@ part of '../app_router.dart';
 
 @TypedGoRoute<OnboardingRoute>(path: '/onboarding')
 class OnboardingRoute extends GoRouteData with $OnboardingRoute {
+  const OnboardingRoute();
+
   @override
   Page<void> buildPage(BuildContext context, GoRouterState state) {
     return HorizontalSlide(
@@ -16,6 +18,8 @@ class OnboardingRoute extends GoRouteData with $OnboardingRoute {
 
 @TypedGoRoute<WelcomeRoute>(path: '/welcome')
 class WelcomeRoute extends GoRouteData with $WelcomeRoute {
+  const WelcomeRoute();
+
   @override
   Page<void> buildPage(BuildContext context, GoRouterState state) {
     return HorizontalSlide(
