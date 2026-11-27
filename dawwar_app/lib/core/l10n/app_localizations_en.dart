@@ -52,9 +52,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeText => 'Discover the best new and used cars';
 
   @override
-  String get joinAsGuest => 'Enter as a guest';
-
-  @override
   String get login => 'Login';
 
   @override

@@ -52,9 +52,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcomeText => 'اكتشف أفضل السيارات الجديدة والمستعملة';
 
   @override
-  String get joinAsGuest => 'ادخل كضيف';
-
-  @override
   String get login => 'تسجيل الدخول';
 
   @override

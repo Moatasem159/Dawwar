@@ -20,7 +20,7 @@ class CustomCard extends StatelessWidget {
               padding: const .symmetric(vertical: AppSpacing.s16),
               child: Text(
                 title,
-                style: context.s10.medium.withColor(context.textColors.primary),
+                style: context.s12.medium.withColor(context.textColors.primary),
               ),
             ),
           ),

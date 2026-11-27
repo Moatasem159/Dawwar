@@ -21,6 +21,7 @@ import '../../features/auth/data/sources/local/auth_local_data_source.dart'
 import '../../features/auth/data/sources/remote/auth_remote_data_source.dart'
     as _i865;
 import '../../features/auth/domain/repository/auth_repository.dart' as _i961;
+import '../../features/auth/domain/usecases/create_user_usecase.dart' as _i266;
 import '../../features/auth/domain/usecases/login_usecase.dart' as _i188;
 import '../../features/auth/domain/usecases/logout_usecase.dart' as _i48;
 import '../../features/auth/domain/usecases/verify_otp_usecase.dart' as _i503;
@@ -84,6 +85,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i286.AuthSession>(),
         gh<_i625.AuthLocalDataSource>(),
       ),
+    );
+    gh.lazySingleton<_i266.CreateUserUsecase>(
+      () => _i266.CreateUserUsecase(gh<_i961.AuthRepository>()),
     );
     gh.lazySingleton<_i188.LoginUsecase>(
       () => _i188.LoginUsecase(gh<_i961.AuthRepository>()),

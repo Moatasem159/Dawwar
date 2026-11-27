@@ -21,7 +21,6 @@ class WelcomeScreenBody extends StatelessWidget {
             Column(
               spacing: AppSpacing.s12,
               children: [
-                CustomCard(title: context.l10n.joinAsGuest),
                 CustomCard(
                   title: context.l10n.login,
                   onTap: () =>

@@ -176,12 +176,6 @@ abstract class AppLocalizations {
   /// **'اكتشف أفضل السيارات الجديدة والمستعملة'**
   String get welcomeText;
 
-  /// No description provided for @joinAsGuest.
-  ///
-  /// In ar, this message translates to:
-  /// **'ادخل كضيف'**
-  String get joinAsGuest;
-
   /// No description provided for @login.
   ///
   /// In ar, this message translates to:
