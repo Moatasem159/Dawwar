@@ -63,5 +63,12 @@
   "errorRequestCancelled": "تم إلغاء الطلب.",
   "errorUnknown": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
   "sessionExpired": ".انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى",
-  "languageHint": ".هتتحول الشاشات لإنجليزي وتنعكس الاتجاهات تلقائيًا"
+  "languageHint": ".هتتحول الشاشات لإنجليزي وتنعكس الاتجاهات تلقائيًا",
+  "completeYourData": "أكمل بياناتك",
+  "completeYourDataSubtitle": "ادخل بياناتك عشان نكمل تسجيل حسابك",
+  "name": "الاسم",
+  "enterYourName": "ادخل اسمك",
+  "optionalEmail": "البريد الإلكتروني (اختياري)",
+  "emailInvalid": "أدخل بريد إلكتروني صالح",
+  "nameRequired": "الأسم مطلوب"
 }

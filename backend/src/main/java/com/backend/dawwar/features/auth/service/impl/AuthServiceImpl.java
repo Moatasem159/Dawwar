@@ -51,15 +51,12 @@ public class AuthServiceImpl implements IAuthService {
     public VerifyOtpResponseDto verifyOtp(VerifyOtpRequestDto request) {
         ParsedPhoneNumber phone = phoneNumberService.parse(request.countryCode(), request.phoneNumber());
         otpService.verifyOtp(phone.nationalNumber(), phone.regionCode(), request.otp());
-        Optional<DawwarUser> existing = userRepository
-                .findByCountryCodeAndPhoneNumber(request.countryCode(), request.phoneNumber());
-        boolean isNewUser = existing.isEmpty();
-        DawwarUser user = existing.orElseGet(() -> createUser(request));
+        DawwarUser user = userRepository
+                .findByCountryCodeAndPhoneNumber(request.countryCode(), request.phoneNumber()).orElseGet(() -> createUser(request));
         TokenResponseDto tokens = refreshTokenService
                 .generateAuthTokens(user, UUID.randomUUID().toString());
         LoggedInUserDto useDto = new LoggedInUserDto(user.getPhoneNumber(), user.getCountryCode(), user.getDisplayName());
         return new VerifyOtpResponseDto(
-                isNewUser,
                 tokens,
                 useDto
         );

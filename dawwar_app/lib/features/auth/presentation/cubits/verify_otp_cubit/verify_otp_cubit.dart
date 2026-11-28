@@ -10,11 +10,11 @@ part 'verify_otp_state.dart';
 class VerifyOtpCubit extends Cubit<VerifyOtpState> {
   final VerifyOtpUsecase _verifyOtpUsecase;
 
-  new(this._verifyOtpUsecase) : super(VerifyOtpInitial());
+  new(this._verifyOtpUsecase) : super(const VerifyOtpInitial());
 
   Future<void> verifyOtp(VerifyOtpRequest params) async {
     if (state is VerifyOtpLoading) return;
-    emit(VerifyOtpLoading());
+    emit(const VerifyOtpLoading());
     final ApiResult<AuthResponse> result = await _verifyOtpUsecase(
       params,
     );

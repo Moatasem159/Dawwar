@@ -14,7 +14,7 @@ class LoginScreenBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Column(
-        spacing: AppSpacing.s22,
+        spacing: AppSpacing.s12,
         crossAxisAlignment: .start,
         children: [
           PageTitle(

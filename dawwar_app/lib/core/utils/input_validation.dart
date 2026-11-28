@@ -4,6 +4,29 @@ import 'package:flutter/foundation.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 
 class InputValidator {
+  /// Validate [email]
+  static String? Function(String?) validateEmail({
+    required AppLocalizations l10n,
+  }) {
+   return (String ?value){
+     final RegExp emailRegex = RegExp(r'^[^@]+@[^@]+\.[^@]+$');
+     if (value != null &&value.isNotEmpty&& !emailRegex.hasMatch(value)) {
+       return l10n.emailInvalid;
+     }
+     return null;
+   };
+  }
+  /// Validate [name]
+  static String? Function(String?) validateName({
+    required AppLocalizations l10n,
+  }) {
+    return (String? value){
+      if (value == null ||value.isEmpty) {
+        return l10n.nameRequired;
+      }
+      return null;
+    };
+  }
   static String? Function(String?) phoneValidator({
     required AppLocalizations l10n,
     required ValueGetter<String> defaultCountry,

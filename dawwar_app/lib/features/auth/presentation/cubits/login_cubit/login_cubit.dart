@@ -10,14 +10,14 @@ part 'login_state.dart';
 class LoginCubit extends Cubit<LoginState> {
   final LoginUsecase _loginUsecase;
 
-  new(this._loginUsecase) : super(LoginInitial());
+  new(this._loginUsecase) : super(const LoginInitial());
 
   Future<void> login(
     RequestOtpRequest requestOtpRequest, [
     bool isResend = false,
   ]) async {
     if (state is RequestOtpLoading) return;
-    emit(RequestOtpLoading());
+    emit(const RequestOtpLoading());
     final ApiResult<RequestOtpResponse> result = await _loginUsecase(
       requestOtpRequest,
     );

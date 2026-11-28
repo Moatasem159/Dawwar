@@ -72,7 +72,7 @@ class _LoginFormState extends State<LoginForm> {
       context.read<LoginCubit>().login(
         RequestOtpRequest(
           countryCode: _countryCode.iso,
-          phoneNumber: _phoneNumberController.text,
+          phoneNumber: _phoneNumberController.text.trim(),
         ),
       );
       _disableValidateMode();
@@ -111,7 +111,7 @@ class _LoginFormState extends State<LoginForm> {
       },
       child: Expanded(
         child: Padding(
-          padding: const .symmetric(horizontal: AppSpacing.s22),
+          padding: const .symmetric(horizontal: AppSpacing.s22,vertical: AppSpacing.s12),
           child: Form(
             key: _formKey,
             child: Column(
@@ -141,7 +141,6 @@ class _LoginFormState extends State<LoginForm> {
                       loginStatus: widget.loginStatus,
                     ),
                     if (widget.loginStatus == .oldLogin) const _JoinUsButton(),
-                    const SizedBox.shrink(),
                   ],
                 ),
               ],

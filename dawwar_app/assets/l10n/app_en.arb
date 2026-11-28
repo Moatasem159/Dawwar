@@ -64,5 +64,12 @@
   "errorRequestCancelled": "The request was cancelled.",
   "errorUnknown": "Something went wrong. Please try again.",
   "sessionExpired": "Your session has expired. Please sign in again.",
-  "languageHint": "Screens will switch to Arabic and layouts will flip automatically."
+  "languageHint": "Screens will switch to Arabic and layouts will flip automatically.",
+  "completeYourData": "Complete your data",
+  "completeYourDataSubtitle": "Enter your details to complete your account registration.",
+  "name": "Name",
+  "enterYourName": "Enter your name",
+  "optionalEmail": "E-mail (Optional)",
+  "emailInvalid": "Enter a valid email address",
+  "nameRequired": "Nickname is required"
 }

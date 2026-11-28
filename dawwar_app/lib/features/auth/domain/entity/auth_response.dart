@@ -8,6 +8,8 @@ class AuthResponse extends Equatable {
 
   const new({required this.tokens, required this.userData});
 
+  bool get isNew => userData.displayName == null;
+
   @override
   List<Object?> get props => [tokens, userData];
 }

@@ -1,6 +1,8 @@
 import 'package:dawwar_app/core/auth/auth_session.dart';
 import 'package:dawwar_app/features/auth/domain/entity/otp_screen_params.dart';
+import 'package:dawwar_app/features/auth/domain/entity/request_otp_request.dart';
 import 'package:dawwar_app/features/auth/presentation/screens/auh_shell_route.dart';
+import 'package:dawwar_app/features/auth/presentation/screens/create_user_screen.dart';
 import 'package:dawwar_app/features/auth/presentation/screens/login_screen.dart';
 import 'package:dawwar_app/features/auth/presentation/screens/otp_screen.dart';
 import 'package:dawwar_app/features/home/presentation/screens/home_shell.dart';
@@ -39,25 +41,12 @@ class AppRouter {
     refreshListenable: _session,
     redirect: _guard,
   );
-  static const Set<String> _guestOnlyPaths = {
-    '/onboarding',
-    '/welcome',
-    '/login/old-login',
-    '/login/new-login',
-    '/otp',
-  };
+
   String? _guard(BuildContext context, GoRouterState state) {
     final String path = state.matchedLocation;
     // Splash routes itself once the session is restored.
     if (path == const InitialRoute().location) return null;
 
-    final bool isGuestOnly = _guestOnlyPaths.contains(path);
-    if (!_session.isAuthenticated && !isGuestOnly) {
-      return const OnboardingRoute().location;
-    }
-    if (_session.isAuthenticated && isGuestOnly) {
-      return const HomeRouteData().location;
-    }
     return null;
   }
 }

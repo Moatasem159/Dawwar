@@ -11,7 +11,6 @@ import 'package:dawwar_app/features/auth/domain/entity/auth_response.dart';
 import 'package:dawwar_app/features/auth/domain/entity/create_user_request.dart';
 import 'package:dawwar_app/features/auth/domain/entity/request_otp_request.dart';
 import 'package:dawwar_app/features/auth/domain/entity/request_otp_response.dart';
-import 'package:dawwar_app/features/auth/domain/entity/user_data.dart';
 import 'package:dawwar_app/features/auth/domain/entity/verify_otp_request.dart';
 import 'package:dawwar_app/features/auth/domain/repository/auth_repository.dart';
 import 'package:flutter/foundation.dart';
@@ -57,7 +56,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<ApiResult<UserData>> createUser(
+  Future<ApiResult<EmptyResult>> createUser(
     CreateUserRequest createUserRequest,
   ) async {
     try {
@@ -65,7 +64,7 @@ class AuthRepositoryImpl implements AuthRepository {
         .fromEntity(createUserRequest),
       );
       await _localDataSource.cacheUser(response);
-      return .success(response);
+      return const .success(EmptyResult());
     } catch (error) {
       return .failure(ErrorHandler.handle(error));
     }

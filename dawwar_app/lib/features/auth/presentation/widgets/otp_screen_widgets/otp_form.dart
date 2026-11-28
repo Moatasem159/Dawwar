@@ -3,6 +3,7 @@ import 'package:dawwar_app/core/route/app_router.dart';
 import 'package:dawwar_app/core/theme/sizes/spacing.dart';
 import 'package:dawwar_app/core/widgets/custom_button.dart';
 import 'package:dawwar_app/features/auth/domain/entity/otp_screen_params.dart';
+import 'package:dawwar_app/features/auth/domain/entity/request_otp_request.dart';
 import 'package:dawwar_app/features/auth/domain/entity/verify_otp_request.dart';
 import 'package:dawwar_app/features/auth/presentation/cubits/verify_otp_cubit/verify_otp_cubit.dart';
 import 'package:dawwar_app/features/auth/presentation/widgets/otp_screen_widgets/pin_fields.dart';
@@ -64,13 +65,21 @@ class _OtpFormState extends State<OtpForm> {
     return BlocListener<VerifyOtpCubit, VerifyOtpState>(
       listenWhen: (previous, current) => current is VerifyOtpSuccess,
       listener: (context, state) {
-        if (state is VerifyOtpSuccess) {
+        if (state is VerifyOtpSuccess && state.data.isNew) {
+          CreateUserRoute(
+            RequestOtpRequest(
+              countryCode: widget.params.countryCode,
+              phoneNumber: widget.params.phoneNumber,
+            ),
+          ).go(context);
+        }
+         else if (state is VerifyOtpSuccess) {
           const HomeRouteData().go(context);
         }
       },
       child: Expanded(
         child: Padding(
-          padding: const .symmetric(horizontal: AppSpacing.s22),
+          padding: const .symmetric(horizontal: AppSpacing.s22,vertical: AppSpacing.s12),
           child: Form(
             key: _formKey,
             child: Column(
@@ -90,7 +99,6 @@ class _OtpFormState extends State<OtpForm> {
                 ),
                 const Spacer(),
                 _SendButton(isEnabled: _isEnabled, onTap: _send),
-                const SizedBox.shrink(),
               ],
             ),
           ),

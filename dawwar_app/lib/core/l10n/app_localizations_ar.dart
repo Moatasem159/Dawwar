@@ -143,4 +143,25 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get languageHint =>
       '.هتتحول الشاشات لإنجليزي وتنعكس الاتجاهات تلقائيًا';
+
+  @override
+  String get completeYourData => 'أكمل بياناتك';
+
+  @override
+  String get completeYourDataSubtitle => 'ادخل بياناتك عشان نكمل تسجيل حسابك';
+
+  @override
+  String get name => 'الاسم';
+
+  @override
+  String get enterYourName => 'ادخل اسمك';
+
+  @override
+  String get optionalEmail => 'البريد الإلكتروني (اختياري)';
+
+  @override
+  String get emailInvalid => 'أدخل بريد إلكتروني صالح';
+
+  @override
+  String get nameRequired => 'الأسم مطلوب';
 }

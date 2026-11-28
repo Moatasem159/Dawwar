@@ -5,8 +5,9 @@ import 'package:material_ui/material_ui.dart';
 
 class PageTitle extends StatelessWidget {
   final String title;
+  final String? subtitle;
 
-  const PageTitle({super.key, required this.title});
+  const PageTitle({super.key, required this.title, this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -18,9 +19,22 @@ class PageTitle extends StatelessWidget {
         children: [
           const SizedBox(height: 100),
           const SizedBox(width: 100, height: 50, child: AppLogo()),
-          Text(
-            title,
-            style: context.s24.bold.withColor(context.textColors.primary),
+          Column(
+            spacing: AppSpacing.s8,
+            crossAxisAlignment: .start,
+            children: [
+              Text(
+                title,
+                style: context.s24.bold.withColor(context.textColors.primary),
+              ),
+              if (subtitle != null)
+                Text(
+                  subtitle!,
+                  style: context.s16.regular.withColor(
+                    context.textColors.secondary,
+                  ),
+                ),
+            ],
           ),
         ],
       ),

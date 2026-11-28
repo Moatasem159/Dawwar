@@ -1,15 +1,19 @@
 part of 'login_cubit.dart';
 
 sealed class LoginState extends Equatable {
-  const LoginState();
+  const new();
 
   @override
   List<Object> get props => [];
 }
 
-final class LoginInitial extends LoginState {}
+final class LoginInitial extends LoginState {
+  const new();
+}
 
-final class RequestOtpLoading extends LoginState {}
+final class RequestOtpLoading extends LoginState {
+  const new();
+}
 
 final class RequestOtpSuccess extends LoginState {
   final bool isResend;

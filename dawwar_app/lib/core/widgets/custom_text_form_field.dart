@@ -84,7 +84,7 @@ class CustomTextFormField extends StatelessWidget {
             Expanded(
               flex: 3,
               child: TextFormField(
-                textDirection: .ltr,
+                textDirection: textDirection,
                 obscureText: obscureText,
                 autovalidateMode: autovalidateMode,
                 controller: controller,

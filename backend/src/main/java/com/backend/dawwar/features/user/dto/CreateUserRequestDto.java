@@ -16,7 +16,10 @@ public record CreateUserRequestDto(
         @NotBlank(message = "{phone.required}")
         @Pattern(regexp = "^[0-9](?:[0-9 ()-]*[0-9]){6,14}$", message = "{validation.phone.invalid}")
         String phoneNumber,
+        @NotBlank(message = "{name.required}")
         @Size(min = 4, max = 50, message = "{name.invalidLength}")
+        @Pattern(regexp = "^[\\u0621-\\u0652\\u0670a-zA-Z]+(?:[ '\\u2019-][\\u0621-\\u0652\\u0670a-zA-Z]+)*$",
+                message = "{name.invalidCharacters}")
         String name,
         @Email(message = "{email.invalid}")
         String email) {

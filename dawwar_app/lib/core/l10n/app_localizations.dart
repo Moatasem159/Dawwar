@@ -337,6 +337,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'.هتتحول الشاشات لإنجليزي وتنعكس الاتجاهات تلقائيًا'**
   String get languageHint;
+
+  /// No description provided for @completeYourData.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل بياناتك'**
+  String get completeYourData;
+
+  /// No description provided for @completeYourDataSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ادخل بياناتك عشان نكمل تسجيل حسابك'**
+  String get completeYourDataSubtitle;
+
+  /// No description provided for @name.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم'**
+  String get name;
+
+  /// No description provided for @enterYourName.
+  ///
+  /// In ar, this message translates to:
+  /// **'ادخل اسمك'**
+  String get enterYourName;
+
+  /// No description provided for @optionalEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني (اختياري)'**
+  String get optionalEmail;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل بريد إلكتروني صالح'**
+  String get emailInvalid;
+
+  /// No description provided for @nameRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسم مطلوب'**
+  String get nameRequired;
 }
 
 class _AppLocalizationsDelegate

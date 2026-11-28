@@ -144,4 +144,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get languageHint =>
       'Screens will switch to Arabic and layouts will flip automatically.';
+
+  @override
+  String get completeYourData => 'Complete your data';
+
+  @override
+  String get completeYourDataSubtitle =>
+      'Enter your details to complete your account registration.';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get enterYourName => 'Enter your name';
+
+  @override
+  String get optionalEmail => 'E-mail (Optional)';
+
+  @override
+  String get emailInvalid => 'Enter a valid email address';
+
+  @override
+  String get nameRequired => 'Nickname is required';
 }

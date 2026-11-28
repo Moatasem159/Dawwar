@@ -13,6 +13,12 @@ class OtpScreenParams extends Equatable {
     required this.countryCode,
   });
 
+  const OtpScreenParams.empty({
+    this.phoneNumber="",
+    this.dialCode="",
+    this.expiresInSeconds=0,
+    this.countryCode="",
+  });
   OtpScreenParams empty() {
     return OtpScreenParams(
       phoneNumber: phoneNumber,
