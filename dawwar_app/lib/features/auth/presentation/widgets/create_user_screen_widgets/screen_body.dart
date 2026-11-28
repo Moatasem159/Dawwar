@@ -13,15 +13,22 @@ class CreateUserScreenBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Column(
-        spacing: AppSpacing.s12,
-        crossAxisAlignment: .start,
-        children: [
-          PageTitle(
-            title: context.l10n.completeYourData,
-            subtitle: context.l10n.completeYourDataSubtitle,
-          ),
-          CreateUserForm(params: params),
+      child: CustomScrollView(
+        slivers: [
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Column(
+              spacing: AppSpacing.s12,
+              crossAxisAlignment: .start,
+              children: [
+                PageTitle(
+                  title: context.l10n.completeYourData,
+                  subtitle: context.l10n.completeYourDataSubtitle,
+                ),
+                CreateUserForm(params: params),
+              ],
+            ),
+          )
         ],
       ),
     );
