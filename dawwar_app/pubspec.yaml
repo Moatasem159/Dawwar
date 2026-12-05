@@ -3,7 +3,7 @@ description: "A new Flutter project."
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 environment:
-  sdk: ^3.14.0
+  sdk: ^3.14.2
 dependencies:
   flutter_localizations:
     sdk: flutter
@@ -28,21 +28,21 @@ dependencies:
   # Simplifies value equality for domain/data classes without boilerplate.
   equatable: ^3.0.0
   # A declarative router for Flutter based on Navigation 2.
-  go_router: ^18.1.4
+  go_router: ^18.1.5
   # The official Flutter Material UI Library.
-  material_ui: ^1.11.1
+  material_ui: ^1.12.0
   # The Flutter code generator for your assets, fonts, colors.
-  flutter_gen: ^5.15.0
+  flutter_gen: ^5.15.1
   # The official Flutter Cupertino Design Library.
   cupertino_ui: ^1.1.7
+  # Converts already built widgets into skeleton loaders with no extra effort.
+  skeletonizer: ^3.0.0
   # Flutter widgets that make it easy to implement the Bloc.
   flutter_bloc: ^9.1.2
   # An extension to the bloc library which automatically persists and restores bloc states.
-  hydrated_bloc: ^11.0.0
+  hydrated_bloc: ^11.0.1
   # Flutter plugin for getting commonly used locations on host platform file systems.
   path_provider: ^2.1.6
-  # Converts already built widgets into skeleton loaders with no extra effort.
-  skeletonizer: ^3.0.0
   # Dots indicator to show progression of a PageView.
   dots_indicator: ^5.0.0
   # Add beautiful animated effects & builders in Flutter.
@@ -54,7 +54,7 @@ dependencies:
   # Flutter plugin for reading and writing simple key-value pairs
   shared_preferences: ^2.5.6
   # Dart library for parsing phone numbers.
-  phone_numbers_parser: ^9.2.3
+  phone_numbers_parser: ^9.2.4
   # Stores data in the iOS Keychain / Android Keystore.
   flutter_secure_storage: ^11.2.0
 dev_dependencies:
@@ -69,13 +69,13 @@ dev_dependencies:
   # Automatically generate code for converting to and from JSON by annotating Dart classes.
   json_serializable: ^6.15.2
   # A builder that supports generated strongly-typed route helpers for package:go_router.
-  go_router_builder: ^4.5.3
+  go_router_builder: ^4.5.4
   # retrofit generator is a dio client generator
   retrofit_generator: ^10.3.3
   # Injectable_generator is a convenient code generator for Injectable.
   injectable_generator: ^3.1.3
   # The Flutter code generator for your assets, fonts, colors.
-  flutter_gen_runner: ^5.15.0
+  flutter_gen_runner: ^5.15.1
   # Customize Flutter's default white native splash screen.
   flutter_native_splash: ^2.4.8
 flutter:
